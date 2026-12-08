@@ -12,6 +12,7 @@ import { renderDecks, renderDeckList, renderMarked } from './views/decksview.js'
 import { renderSettings } from './views/settings.js';
 import { renderVerbs, renderVerbRound } from './views/verbs.js';
 import { renderVerbList } from './views/verblist.js';
+import { renderPlan } from './views/plan.js';
 import { el, button } from './views/dom.js';
 
 // verbFehler holds a load error of verben.json; only the Verben view shows it.
@@ -29,6 +30,7 @@ const views = {
   verbs: { render: renderVerbs, nav: 'verbs' },
   verbround: { render: renderVerbRound, nav: 'verbs' },
   verblist: { render: renderVerbList, nav: 'verbs' },
+  plan: { render: renderPlan, nav: 'plan' },
   settings: { render: renderSettings, nav: 'settings' },
 };
 
@@ -40,6 +42,7 @@ const navEntries = [
   { view: 'home', label: 'Lernen' },
   { view: 'decks', label: 'Stapel' },
   { view: 'verbs', label: 'Verben' },
+  { view: 'plan', label: 'Plan' },
   { view: 'settings', label: 'Einstellungen' },
 ];
 

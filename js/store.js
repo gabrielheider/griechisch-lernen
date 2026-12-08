@@ -58,6 +58,17 @@ function normalizeCards(raw, today) {
   return out;
 }
 
+// Ticked checklist items of the learning plan: { erledigt: [id] }, ids from markdown.js textId.
+// Optional: returns null (the key is left out) when missing or of an unknown shape.
+const PLAN_ID_RE = /^[0-9a-z]{1,16}$/;
+const MAX_PLAN_ITEMS = 1000;
+
+function normalizePlan(raw) {
+  if (!isPlainObject(raw) || !Array.isArray(raw.erledigt)) return null;
+  const ids = raw.erledigt.filter((id) => typeof id === 'string' && PLAN_ID_RE.test(id));
+  return { erledigt: [...new Set(ids)].slice(0, MAX_PLAN_ITEMS) };
+}
+
 // Completes missing fields from defaultState() and replaces values of the wrong type by the
 // default; input must be a plain object with version 1.
 function normalizeState(raw, today) {
@@ -77,7 +88,7 @@ function normalizeState(raw, today) {
   settings.verbZeiten = Array.isArray(settings.verbZeiten)
     ? [...new Set(settings.verbZeiten.filter((k) => knownTenses.includes(k)))]
     : [];
-  return {
+  const state = {
     version: 1,
     settings,
     cards: normalizeCards(raw.cards, today),
@@ -90,6 +101,9 @@ function normalizeState(raw, today) {
       neuAnzahl: wholeCountOr(t.neuAnzahl, def.tage.neuAnzahl),
     },
   };
+  const plan = normalizePlan(raw.plan);
+  if (plan) state.plan = plan;
+  return state;
 }
 
 function parseState(text, today) {
@@ -228,6 +242,18 @@ export function newCountToday(state, today) {
 export function addNewToday(state, today) {
   const count = newCountToday(state, today) + 1;
   return { ...state, tage: { ...state.tage, neuDatum: today, neuAnzahl: count } };
+}
+
+/** Ids of the ticked checklist items of the learning plan. */
+export function planDone(state) {
+  return new Set(state.plan?.erledigt ?? []);
+}
+
+/** Ticks or unticks a checklist item of the learning plan. */
+export function togglePlanItem(state, id) {
+  const done = state.plan?.erledigt ?? [];
+  const erledigt = done.includes(id) ? done.filter((x) => x !== id) : [...done, id];
+  return { ...state, plan: { erledigt } };
 }
 
 export function toggleMarked(state, cardId) {
