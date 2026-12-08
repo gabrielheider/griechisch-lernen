@@ -1,6 +1,6 @@
 // App shell: loads state and decks, owns the bottom navigation and the view registry.
 import {
-  openState, saveIfCurrent, storedTextChanged, defaultState, importState,
+  openState, saveIfCurrent, storedStatus, storedTextChanged, defaultState, importState,
   keepPrevious, readPrevious, forgetPrevious, STATE_KEY,
 } from './store.js';
 import { localDate } from './scheduler.js';
@@ -45,14 +45,16 @@ const navEntries = [
 
 const ERROR_TEXT = 'Etwas ist schiefgegangen. Lade die Seite neu. Dein Lernstand ist gespeichert.';
 const RELOADED_TEXT = 'Der Lernstand wurde in einem anderen Fenster geändert und neu geladen.';
+const INPUT_DROPPED_TEXT = 'Deine letzte Eingabe hier wurde nicht gespeichert.';
 const BROKEN_TEXT = 'Der gespeicherte Lernstand war nicht lesbar und wurde beiseitegelegt.';
 const START_FAILED_TEXT = 'Die App konnte nicht starten. Lade die Seite neu. Dein Lernstand ist nicht verloren.';
 
 let storageNoticeShown = false;
 let noticeTransient = false; // the notice disappears on the next navigation
 let ready = false; // state and decks are loaded and the first view is shown
-// The exact text this tab last read from or wrote to griechisch.v1. When the stored text
-// differs, another tab (or window) has saved since, and this tab must not overwrite it.
+// The exact text this tab last read from or wrote to griechisch.v1. When another text is
+// stored, another tab (or window) has saved since, and this tab must not overwrite it.
+// When the key is missing, the storage was cleared from outside: this tab writes back.
 let knownText = null;
 let current = { view: 'home', params: undefined, date: '' };
 let leaveHandler = null;
@@ -85,7 +87,8 @@ export function browserStorage() {
 }
 
 // Another tab saved: take its state, leave whatever runs here and show the start page.
-function reloadFromStorage() {
+// inputDropped: a change made here was refused for it (the notice says so).
+function reloadFromStorage(inputDropped) {
   const store = browserStorage();
   let opened;
   try {
@@ -96,14 +99,19 @@ function reloadFromStorage() {
   app.state = opened.state;
   knownText = opened.text;
   navigate('home');
-  showNotice(RELOADED_TEXT);
+  if (opened.kaputt) showNotice(BROKEN_TEXT);
+  else showNotice(inputDropped ? `${RELOADED_TEXT} ${INPUT_DROPPED_TEXT}` : RELOADED_TEXT);
 }
 
-// True (after reloading) when the stored state is no longer the one this tab knows.
+// True (after reloading) when another tab saved a different state. A storage cleared from
+// outside gets this tab's state back, without a notice.
 function reloadIfChangedElsewhere() {
   const store = browserStorage();
-  if (!store || !storedTextChanged(store, knownText)) return false;
-  reloadFromStorage();
+  if (!store) return false;
+  const status = storedStatus(store, knownText);
+  if (status === 'cleared') commit(app.state);
+  if (status !== 'changed') return false;
+  reloadFromStorage(false);
   return true;
 }
 
@@ -128,7 +136,7 @@ export function commit(newState) {
     return true;
   }
   if (!result.saved) {
-    reloadFromStorage();
+    reloadFromStorage(true);
     return false;
   }
   app.state = newState;
@@ -142,6 +150,11 @@ export function commit(newState) {
  */
 export function replaceState(newState) {
   const store = browserStorage();
+  // Stale check first, so that a refused restore leaves griechisch.vorher alone.
+  if (store && storedTextChanged(store, knownText)) {
+    reloadFromStorage(true);
+    return false;
+  }
   const before = JSON.stringify(app.state);
   const kept = store ? keepPrevious(store, before) : false;
   if (!commit(newState)) return false;

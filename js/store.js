@@ -145,20 +145,34 @@ export function saveState(storage, state) {
   return text;
 }
 
-/** True when the stored text is no longer the one this tab last read or wrote. */
-export function storedTextChanged(storage, known) {
+/**
+ * Compares the stored state text with `known`, the text this tab last read or wrote:
+ * - 'same': unchanged (also when storage cannot be read; saving reports its own error)
+ * - 'changed': another tab or window saved a different state since
+ * - 'cleared': the key is gone although this tab knows a text. The app never removes it,
+ *   so the storage was cleared from outside. That is not newer progress: this tab's state
+ *   must be written back.
+ */
+export function storedStatus(storage, known) {
   let text;
   try {
     text = storage.getItem(KEY) ?? null;
   } catch {
-    return false; // cannot tell; saving will report its own error
+    return 'same';
   }
-  return text !== known;
+  if (text === known) return 'same';
+  if (text === null) return 'cleared';
+  return 'changed';
+}
+
+/** True when another tab or window saved a different state since this tab last read or wrote. */
+export function storedTextChanged(storage, known) {
+  return storedStatus(storage, known) === 'changed';
 }
 
 /**
- * Saves only when the stored text is still `known` (another tab may have saved meanwhile).
- * Returns { saved: true, text } or { saved: false }. A failing write throws.
+ * Saves unless another tab saved a different state since `known` (a cleared storage is
+ * written back). Returns { saved: true, text } or { saved: false }. A failing write throws.
  */
 export function saveIfCurrent(storage, state, known) {
   if (storedTextChanged(storage, known)) return { saved: false };
