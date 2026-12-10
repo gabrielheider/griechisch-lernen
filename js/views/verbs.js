@@ -120,6 +120,7 @@ function stopRecognition() {
   const rec = recognition;
   recognition = null;
   recSession += 1;
+  logMic('weg-stopp');
   try {
     rec.stop(); // stop, not abort: iOS copes badly with abort
   } catch {
@@ -452,12 +453,29 @@ function recognitionClass() {
 
 const MIC_LABEL = 'mit dem Mikrofon aufnehmen';
 
+// TEMPORARY diagnostics: what the browser reports during each recording, shown under the button.
+const micLog = [];
+let micLogT0 = 0;
+let micLogView = null;
+function logMic(text) {
+  if (!micLogT0) micLogT0 = Date.now();
+  micLog.push(`${((Date.now() - micLogT0) / 1000).toFixed(1)} ${text}`);
+  if (micLog.length > 40) micLog.shift();
+  if (micLogView) micLogView.textContent = micLog.join(' · ');
+}
+
 function getRecognizer(Rec) {
   if (!recognizer) {
     recognizer = new Rec();
+    logMic('neu');
     recognizer.addEventListener('end', () => {
       recRunning = false;
     });
+    for (const type of ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'end', 'nomatch']) {
+      recognizer.addEventListener(type, () => logMic(type));
+    }
+    recognizer.addEventListener('result', (e) => logMic(`result${e.results?.[e.results.length - 1]?.isFinal ? '!' : ''}`));
+    recognizer.addEventListener('error', (e) => logMic(`error:${e.error}`));
   }
   return recognizer;
 }
@@ -496,6 +514,7 @@ function micButton(notice, getText, setText) {
   function stopListening() {
     const rec = recognition;
     const my = recSession;
+    logMic('STOPP');
     try {
       rec?.stop();
     } catch {
@@ -504,6 +523,7 @@ function micButton(notice, getText, setText) {
     // iOS sometimes never sends the end event: free the button anyway.
     setTimeout(() => {
       if (my !== recSession) return;
+      logMic('erzwungen');
       try {
         rec?.abort();
       } catch {
@@ -553,13 +573,16 @@ function micButton(notice, getText, setText) {
         rec.continuous = false;
         rec.interimResults = true;
         rec.maxAlternatives = 1;
+        logMic(`TIPPEN${recRunning ? ' (lief noch)' : ''}`);
         rec.start();
         recRunning = true;
-      } catch {
+      } catch (e) {
+        logMic(`start-fehler:${e?.name}`);
         fail();
       }
     };
     if (recRunning) {
+      logMic('warte');
       // The last session is still winding down: end it first, then start.
       try {
         rec.abort();
@@ -602,7 +625,10 @@ function renderSpeak(container, item, done) {
     update();
   });
   body.append(hint, area, notice);
-  if (mic) body.append(mic);
+  if (mic) {
+    micLogView = el('p', 'muted verb-mic-log', micLog.join(' · '));
+    body.append(mic, micLogView);
+  }
   answers.append(check);
 
   function evaluate() {
