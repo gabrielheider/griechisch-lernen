@@ -22,7 +22,11 @@ const NOTHING_HEARD_TEXT = 'Nichts gehört. Versuch es noch einmal.';
 
 let vround = null;
 let micBroken = false; // set once the browser's speech recognition failed; lasts for the session
-let recognition = null; // the running recognition, if any
+// One recogniser for the whole visit: iOS stops delivering results once a second one is made.
+let recognizer = null;
+let recognition = null; // the recogniser while a session belongs to the task on screen
+let recSession = 0; // counts sessions; handlers of an older session do nothing
+let recRunning = false; // between start() and the browser's end event
 let writeTimer = null; // pending move to the next person in Schreiben
 
 const splitVariants = (text) => text.split(' / ').map((v) => v.trim()).filter(Boolean);
@@ -115,8 +119,9 @@ function stopRecognition() {
   if (!recognition) return;
   const rec = recognition;
   recognition = null;
+  recSession += 1;
   try {
-    rec.abort();
+    rec.stop(); // stop, not abort: iOS copes badly with abort
   } catch {
     // already stopped
   }
@@ -447,7 +452,19 @@ function recognitionClass() {
 
 const MIC_LABEL = 'mit dem Mikrofon aufnehmen';
 
-function micButton(notice, onText) {
+function getRecognizer(Rec) {
+  if (!recognizer) {
+    recognizer = new Rec();
+    recognizer.addEventListener('end', () => {
+      recRunning = false;
+    });
+  }
+  return recognizer;
+}
+
+// One tap records one stretch of speech (continuous mode is unreliable on iOS) and appends
+// it to the field. Interim results are shown at once, because iOS often marks nothing final.
+function micButton(notice, getText, setText) {
   const Rec = recognitionClass();
   if (!Rec) return null;
   const b = button(MIC_LABEL, 'secondary verb-mic', () => (recognition ? stopListening() : startListening()));
@@ -463,53 +480,96 @@ function micButton(notice, onText) {
   const fail = () => {
     micBroken = true;
     recognition = null;
+    recSession += 1;
     b.remove();
     showNotice(MIC_BROKEN_TEXT);
   };
+  const finish = (my, heard) => {
+    if (my !== recSession) return;
+    recognition = null;
+    recSession += 1;
+    if (!b.isConnected) return;
+    setListening(false);
+    if (!heard) showNotice(NOTHING_HEARD_TEXT);
+  };
+  let heard = false;
   function stopListening() {
+    const rec = recognition;
+    const my = recSession;
     try {
-      recognition?.stop();
+      rec?.stop();
     } catch {
-      fail();
+      // already ended
     }
+    // iOS sometimes never sends the end event: free the button anyway.
+    setTimeout(() => {
+      if (my !== recSession) return;
+      try {
+        rec?.abort();
+      } catch {
+        // already ended
+      }
+      recRunning = false;
+      finish(my, heard);
+    }, 1500);
   }
   function startListening() {
     let rec;
     try {
-      rec = new Rec();
-      rec.lang = 'el-GR';
-      rec.continuous = true;
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-      rec.onresult = (event) => {
-        if (recognition !== rec) return;
-        let text = '';
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          if (event.results[i].isFinal) text += ` ${event.results[i][0].transcript}`;
-        }
-        if (text.trim()) onText(text.trim());
-      };
-      rec.onerror = (event) => {
-        if (recognition !== rec) return;
-        if (event?.error === 'no-speech' || event?.error === 'aborted') {
-          // Nothing heard or stopped: the recognition itself works, so keep the button.
-          recognition = null;
-          setListening(false);
-          showNotice(NOTHING_HEARD_TEXT);
-          return;
-        }
-        fail();
-      };
-      rec.onend = () => {
-        if (recognition === rec) recognition = null;
-        if (b.isConnected) setListening(false);
-      };
-      recognition = rec;
-      notice.hidden = true;
-      rec.start();
-      setListening(true);
+      rec = getRecognizer(Rec);
     } catch {
       fail();
+      return;
+    }
+    recSession += 1;
+    const my = recSession;
+    const base = getText().trim();
+    heard = false;
+    recognition = rec;
+    notice.hidden = true;
+    setListening(true);
+    const begin = () => {
+      if (my !== recSession) return;
+      // Handlers are set only now, so a winding-down session cannot end this one.
+      rec.onresult = (event) => {
+        if (my !== recSession) return;
+        let said = '';
+        for (let i = 0; i < event.results.length; i++) said += ` ${event.results[i][0].transcript}`;
+        said = said.trim();
+        if (!said) return;
+        heard = true;
+        setText(base ? `${base} ${said}` : said);
+      };
+      rec.onerror = (event) => {
+        if (my !== recSession) return;
+        const error = event?.error;
+        // Nothing heard or stopped: the recognition itself works; the end event follows.
+        if (error === 'no-speech' || error === 'aborted') return;
+        fail();
+      };
+      rec.onend = () => finish(my, heard);
+      try {
+        rec.lang = 'el-GR';
+        rec.continuous = false;
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+        rec.start();
+        recRunning = true;
+      } catch {
+        fail();
+      }
+    };
+    if (recRunning) {
+      // The last session is still winding down: end it first, then start.
+      try {
+        rec.abort();
+      } catch {
+        // already ended
+      }
+      recRunning = false;
+      setTimeout(begin, 400);
+    } else {
+      begin();
     }
   }
   return b;
@@ -537,8 +597,8 @@ function renderSpeak(container, item, done) {
     check.disabled = area.value.trim() === '';
   };
   area.addEventListener('input', update);
-  const mic = micButton(notice, (text) => {
-    area.value = area.value.trim() ? `${area.value.trim()} ${text}` : text;
+  const mic = micButton(notice, () => area.value, (text) => {
+    area.value = text;
     update();
   });
   body.append(hint, area, notice);
