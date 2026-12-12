@@ -392,6 +392,7 @@ button.switch[aria-checked="true"] .switch-track::after { transform: translateX(
 /* Home: link to the verb drill */
 button.verb-link { display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin: -8px 0 20px; text-align: left; color: var(--accent); font-weight: 600; }
 .verb-link-sub { color: var(--muted); font-size: 14px; font-weight: 400; }
+button.verb-link.faelle-link { margin-top: -12px; }
 .verb-next { margin: 0 0 10px; font-size: 19px; font-weight: 700; }
 .verb-due-total { margin: -10px 0 16px; font-size: 15px; }
 
@@ -609,3 +610,9 @@ button.big { min-height: 50px; font-size: 17px; }
   .plan-task-label { min-height: 0; padding: 1pt 0; gap: 6pt; }
   .plan-check { width: 10pt; height: 10pt; }
 }
+/* Fälle */
+.case-sentence { margin: 0; font-size: 26px; line-height: 1.5; overflow-wrap: anywhere; }
+.case-gap { display: inline-block; min-width: 3.2em; padding: 0 6px; border-bottom: 3px solid var(--accent); text-align: center; }
+.case-gap.filled { border-bottom-color: var(--good); color: var(--good); font-weight: 600; }
+.case-de { margin: 8px 0 16px; color: var(--muted); }
+.case-label { margin: 0; font-size: 15px; }

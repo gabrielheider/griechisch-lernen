@@ -106,6 +106,7 @@ export function renderVerbs(container) {
     actions.append(el('p', 'muted center', 'Für heute ist alles erledigt.'));
   }
   actions.append(start, button('alle Tabellen als Liste', 'secondary big', () => navigate('verblist')));
+  if (app.faelle.length > 0 || app.faelleFehler.length > 0) actions.append(button('Fälle üben', 'secondary big', () => navigate('faelle')));
   container.append(actions);
 }
 
