@@ -464,20 +464,77 @@ function logMic(text) {
   if (micLogView) micLogView.textContent = micLog.join(' · ');
 }
 
-function getRecognizer(Rec) {
-  if (!recognizer) {
-    recognizer = new Rec();
-    logMic('neu');
-    recognizer.addEventListener('end', () => {
-      recRunning = false;
-    });
-    for (const type of ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'end', 'nomatch']) {
-      recognizer.addEventListener(type, () => logMic(type));
-    }
-    recognizer.addEventListener('result', (e) => logMic(`result${e.results?.[e.results.length - 1]?.isFinal ? '!' : ''}`));
-    recognizer.addEventListener('error', (e) => logMic(`error:${e.error}`));
+// TEMPORARY test variants: A reuses one recogniser, B makes a new one per tap, C is B while
+// the microphone is held open by getUserMedia for the whole visit.
+const MIC_VARIANT_KEY = 'griechisch.micVariante';
+let micStream = null;
+function micVariant() {
+  try {
+    return localStorage.getItem(MIC_VARIANT_KEY) || 'B';
+  } catch {
+    return 'B';
   }
+}
+let recCount = 0;
+function makeRecognizer(Rec) {
+  const rec = new Rec();
+  recCount += 1;
+  const id = recCount;
+  logMic(`neu#${id}`);
+  rec.addEventListener('end', () => {
+    if (rec === recognizer) recRunning = false;
+  });
+  for (const type of ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'end', 'nomatch']) {
+    rec.addEventListener(type, () => logMic(type));
+  }
+  rec.addEventListener('result', (e) => logMic(`result${e.results?.[e.results.length - 1]?.isFinal ? '!' : ''}`));
+  rec.addEventListener('error', (e) => logMic(`error:${e.error}`));
+  return rec;
+}
+
+function getRecognizer(Rec) {
+  if (micVariant() === 'A') {
+    if (!recognizer) recognizer = makeRecognizer(Rec);
+    return recognizer;
+  }
+  recognizer = makeRecognizer(Rec);
+  recRunning = false; // a fresh recogniser has nothing winding down
   return recognizer;
+}
+
+function micVariantBar() {
+  const bar = el('div', 'verb-mic-variants');
+  const render = () => {
+    bar.replaceChildren(el('span', 'muted', 'Test-Variante: '));
+    for (const v of ['A', 'B', 'C']) {
+      const chosen = micVariant() === v;
+      const b = button(chosen ? `[${v}]` : v, 'secondary', async () => {
+        try {
+          localStorage.setItem(MIC_VARIANT_KEY, v);
+        } catch {
+          // private mode
+        }
+        logMic(`Variante ${v}`);
+        if (v === 'C' && !micStream) {
+          try {
+            micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            logMic('mikro offen');
+          } catch (e) {
+            logMic(`mikro-fehler:${e?.name}`);
+          }
+        }
+        if (v !== 'C' && micStream) {
+          for (const t of micStream.getTracks()) t.stop();
+          micStream = null;
+          logMic('mikro zu');
+        }
+        render();
+      });
+      bar.append(b);
+    }
+  };
+  render();
+  return bar;
 }
 
 // One tap records one stretch of speech (continuous mode is unreliable on iOS) and appends
@@ -573,7 +630,7 @@ function micButton(notice, getText, setText) {
         rec.continuous = false;
         rec.interimResults = true;
         rec.maxAlternatives = 1;
-        logMic(`TIPPEN${recRunning ? ' (lief noch)' : ''}`);
+        logMic(`TIPPEN ${micVariant()}${micStream ? '+mikro' : ''}`);
         rec.start();
         recRunning = true;
       } catch (e) {
@@ -627,7 +684,7 @@ function renderSpeak(container, item, done) {
   body.append(hint, area, notice);
   if (mic) {
     micLogView = el('p', 'muted verb-mic-log', micLog.join(' · '));
-    body.append(mic, micLogView);
+    body.append(mic, micVariantBar(), micLogView);
   }
   answers.append(check);
 

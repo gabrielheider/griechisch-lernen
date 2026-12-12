@@ -609,3 +609,5 @@ button.big { min-height: 50px; font-size: 17px; }
   .plan-task-label { min-height: 0; padding: 1pt 0; gap: 6pt; }
   .plan-check { width: 10pt; height: 10pt; }
 }.verb-mic-log { margin: 6px 0 0; font-size: 12px; word-break: break-word; }
+.verb-mic-variants { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.verb-mic-variants button { padding: 6px 14px; min-height: 0; }
