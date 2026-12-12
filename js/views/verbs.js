@@ -22,11 +22,8 @@ const NOTHING_HEARD_TEXT = 'Nichts gehört. Versuch es noch einmal.';
 
 let vround = null;
 let micBroken = false; // set once the browser's speech recognition failed; lasts for the session
-// One recogniser for the whole visit: iOS stops delivering results once a second one is made.
-let recognizer = null;
-let recognition = null; // the recogniser while a session belongs to the task on screen
-let recSession = 0; // counts sessions; handlers of an older session do nothing
-let recRunning = false; // between start() and the browser's end event
+let recognition = null; // the running recognition, if any
+let recSession = 0; // counts recordings; handlers of an older one do nothing
 let writeTimer = null; // pending move to the next person in Schreiben
 
 const splitVariants = (text) => text.split(' / ').map((v) => v.trim()).filter(Boolean);
@@ -120,7 +117,6 @@ function stopRecognition() {
   const rec = recognition;
   recognition = null;
   recSession += 1;
-  logMic('weg-stopp');
   try {
     rec.stop(); // stop, not abort: iOS copes badly with abort
   } catch {
@@ -446,99 +442,23 @@ function renderWrite(container, item, done, isActive) {
 // ---------------------------------------------------------------------------------------
 // Sprechen: dictation into one text field; optionally the browser's speech recognition.
 
+// iPhone and iPad: after the first recording iOS passes no more sound to the recognition
+// (tested: one recogniser, a new one per tap, and the microphone held open all fail).
+// There the keyboard's microphone is the only reliable way, so the button is not offered.
+function isAppleMobile() {
+  const nav = window.navigator || {};
+  return /iPad|iPhone|iPod/.test(nav.userAgent || '') || (nav.platform === 'MacIntel' && nav.maxTouchPoints > 1);
+}
+
 function recognitionClass() {
-  if (micBroken || !window.isSecureContext) return null;
+  if (micBroken || !window.isSecureContext || isAppleMobile()) return null;
   return window.SpeechRecognition || window.webkitSpeechRecognition || null;
 }
 
 const MIC_LABEL = 'mit dem Mikrofon aufnehmen';
 
-// TEMPORARY diagnostics: what the browser reports during each recording, shown under the button.
-const micLog = [];
-let micLogT0 = 0;
-let micLogView = null;
-function logMic(text) {
-  if (!micLogT0) micLogT0 = Date.now();
-  micLog.push(`${((Date.now() - micLogT0) / 1000).toFixed(1)} ${text}`);
-  if (micLog.length > 40) micLog.shift();
-  if (micLogView) micLogView.textContent = micLog.join(' · ');
-}
-
-// TEMPORARY test variants: A reuses one recogniser, B makes a new one per tap, C is B while
-// the microphone is held open by getUserMedia for the whole visit.
-const MIC_VARIANT_KEY = 'griechisch.micVariante';
-let micStream = null;
-function micVariant() {
-  try {
-    return localStorage.getItem(MIC_VARIANT_KEY) || 'B';
-  } catch {
-    return 'B';
-  }
-}
-let recCount = 0;
-function makeRecognizer(Rec) {
-  const rec = new Rec();
-  recCount += 1;
-  const id = recCount;
-  logMic(`neu#${id}`);
-  rec.addEventListener('end', () => {
-    if (rec === recognizer) recRunning = false;
-  });
-  for (const type of ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'end', 'nomatch']) {
-    rec.addEventListener(type, () => logMic(type));
-  }
-  rec.addEventListener('result', (e) => logMic(`result${e.results?.[e.results.length - 1]?.isFinal ? '!' : ''}`));
-  rec.addEventListener('error', (e) => logMic(`error:${e.error}`));
-  return rec;
-}
-
-function getRecognizer(Rec) {
-  if (micVariant() === 'A') {
-    if (!recognizer) recognizer = makeRecognizer(Rec);
-    return recognizer;
-  }
-  recognizer = makeRecognizer(Rec);
-  recRunning = false; // a fresh recogniser has nothing winding down
-  return recognizer;
-}
-
-function micVariantBar() {
-  const bar = el('div', 'verb-mic-variants');
-  const render = () => {
-    bar.replaceChildren(el('span', 'muted', 'Test-Variante: '));
-    for (const v of ['A', 'B', 'C']) {
-      const chosen = micVariant() === v;
-      const b = button(chosen ? `[${v}]` : v, 'secondary', async () => {
-        try {
-          localStorage.setItem(MIC_VARIANT_KEY, v);
-        } catch {
-          // private mode
-        }
-        logMic(`Variante ${v}`);
-        if (v === 'C' && !micStream) {
-          try {
-            micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            logMic('mikro offen');
-          } catch (e) {
-            logMic(`mikro-fehler:${e?.name}`);
-          }
-        }
-        if (v !== 'C' && micStream) {
-          for (const t of micStream.getTracks()) t.stop();
-          micStream = null;
-          logMic('mikro zu');
-        }
-        render();
-      });
-      bar.append(b);
-    }
-  };
-  render();
-  return bar;
-}
-
-// One tap records one stretch of speech (continuous mode is unreliable on iOS) and appends
-// it to the field. Interim results are shown at once, because iOS often marks nothing final.
+// One tap records one stretch of speech with a new recogniser and appends it to the field;
+// interim results show at once.
 function micButton(notice, getText, setText) {
   const Rec = recognitionClass();
   if (!Rec) return null;
@@ -559,7 +479,8 @@ function micButton(notice, getText, setText) {
     b.remove();
     showNotice(MIC_BROKEN_TEXT);
   };
-  const finish = (my, heard) => {
+  let heard = false;
+  const finish = (my) => {
     if (my !== recSession) return;
     recognition = null;
     recSession += 1;
@@ -567,47 +488,36 @@ function micButton(notice, getText, setText) {
     setListening(false);
     if (!heard) showNotice(NOTHING_HEARD_TEXT);
   };
-  let heard = false;
   function stopListening() {
     const rec = recognition;
     const my = recSession;
-    logMic('STOPP');
     try {
       rec?.stop();
     } catch {
       // already ended
     }
-    // iOS sometimes never sends the end event: free the button anyway.
+    // Should the end event never come, free the button anyway.
     setTimeout(() => {
       if (my !== recSession) return;
-      logMic('erzwungen');
       try {
         rec?.abort();
       } catch {
         // already ended
       }
-      recRunning = false;
-      finish(my, heard);
+      finish(my);
     }, 1500);
   }
   function startListening() {
-    let rec;
-    try {
-      rec = getRecognizer(Rec);
-    } catch {
-      fail();
-      return;
-    }
     recSession += 1;
     const my = recSession;
     const base = getText().trim();
     heard = false;
-    recognition = rec;
-    notice.hidden = true;
-    setListening(true);
-    const begin = () => {
-      if (my !== recSession) return;
-      // Handlers are set only now, so a winding-down session cannot end this one.
+    try {
+      const rec = new Rec();
+      rec.lang = 'el-GR';
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
       rec.onresult = (event) => {
         if (my !== recSession) return;
         let said = '';
@@ -624,32 +534,13 @@ function micButton(notice, getText, setText) {
         if (error === 'no-speech' || error === 'aborted') return;
         fail();
       };
-      rec.onend = () => finish(my, heard);
-      try {
-        rec.lang = 'el-GR';
-        rec.continuous = false;
-        rec.interimResults = true;
-        rec.maxAlternatives = 1;
-        logMic(`TIPPEN ${micVariant()}${micStream ? '+mikro' : ''}`);
-        rec.start();
-        recRunning = true;
-      } catch (e) {
-        logMic(`start-fehler:${e?.name}`);
-        fail();
-      }
-    };
-    if (recRunning) {
-      logMic('warte');
-      // The last session is still winding down: end it first, then start.
-      try {
-        rec.abort();
-      } catch {
-        // already ended
-      }
-      recRunning = false;
-      setTimeout(begin, 400);
-    } else {
-      begin();
+      rec.onend = () => finish(my);
+      recognition = rec;
+      notice.hidden = true;
+      rec.start();
+      setListening(true);
+    } catch {
+      fail();
     }
   }
   return b;
@@ -682,10 +573,7 @@ function renderSpeak(container, item, done) {
     update();
   });
   body.append(hint, area, notice);
-  if (mic) {
-    micLogView = el('p', 'muted verb-mic-log', micLog.join(' · '));
-    body.append(mic, micVariantBar(), micLogView);
-  }
+  if (mic) body.append(mic);
   answers.append(check);
 
   function evaluate() {
