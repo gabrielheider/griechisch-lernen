@@ -160,11 +160,12 @@ button.big { width: 100%; min-height: 56px; font-size: 19px; }
 
 .decks { margin-bottom: 20px; }
 .deck { margin-bottom: 12px; }
-.deck-head { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; margin-bottom: 4px; }
+.deck-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; font-size: 15px; margin-bottom: 4px; }
 .deck-count { color: var(--muted); white-space: nowrap; }
 
-.bar { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
-.bar-fill { height: 100%; background: var(--accent); border-radius: 5px; transition: width 0.2s; }
+.bar { position: relative; height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.bar-seen { position: absolute; top: 0; bottom: 0; left: 0; background: var(--accent); opacity: 0.3; border-radius: 5px; transition: width 0.2s; }
+.bar-fill { position: relative; height: 100%; background: var(--accent); border-radius: 5px; transition: width 0.2s; }
 
 .actions { margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding-top: 12px; }
 

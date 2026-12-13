@@ -15,19 +15,20 @@ function currentStreak(tage, today) {
   return 0;
 }
 
-/** Progress of a deck: cards with fach ≥ 3 count as known. */
+/** Progress of a deck: cards with fach ≥ 3 count as known, cards answered at least once as seen. */
 export function deckProgress(deck, state) {
   const total = deck.karten.length;
   const known = deck.karten.filter((card) => (state.cards[card.id]?.fach ?? 0) >= KNOWN_FACH).length;
-  return { known, total, share: total === 0 ? 0 : known / total };
+  const seen = deck.karten.filter((card) => (state.cards[card.id]?.gesehen ?? 0) > 0).length;
+  return { known, seen, total, share: total === 0 ? 0 : known / total, seenShare: total === 0 ? 0 : seen / total };
 }
 
-/** Deck name, "known / total" and a progress bar. */
+/** Deck name, known and seen counts, and a progress bar (light: seen, full colour: known). */
 export function deckBar(deck, state) {
-  const { known, total, share } = deckProgress(deck, state);
+  const { known, seen, total, share, seenShare } = deckProgress(deck, state);
   const row = el('div', 'deck');
   const head = el('div', 'deck-head');
-  head.append(el('span', 'deck-name', deck.name), el('span', 'deck-count', `${known} / ${total}`));
+  head.append(el('span', 'deck-name', deck.name), el('span', 'deck-count', `${known} sicher · ${seen} geübt von ${total}`));
   const bar = el('div', 'bar');
   bar.setAttribute('role', 'progressbar');
   bar.setAttribute('aria-label', deck.name);
@@ -36,7 +37,9 @@ export function deckBar(deck, state) {
   bar.setAttribute('aria-valuenow', String(known));
   const fill = el('div', 'bar-fill');
   fill.style.width = `${Math.round(share * 100)}%`;
-  bar.append(fill);
+  const seenFill = el('div', 'bar-seen');
+  seenFill.style.width = `${Math.round(seenShare * 100)}%`;
+  bar.append(seenFill, fill);
   row.append(head, bar);
   return row;
 }
