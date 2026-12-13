@@ -1,5 +1,6 @@
 // Printable list of all verb tables: per verb one compact table (tenses as rows, persons as
 // columns), German meaning, hint and id. Print rules in style.css keep a verb on one page.
+// A tense with an example sentence is a button: tapping it opens the sentence below the row.
 import { app, navigate } from '../main.js';
 import { PERSONS, TENSES } from '../verbs.js';
 import { verbLoadError } from './verbs.js';
@@ -9,6 +10,19 @@ function greek(tag, className, text) {
   const node = el(tag, className, text);
   node.lang = 'el';
   return node;
+}
+
+// The hidden row under a tense: one example sentence with its translation.
+function exampleLine(example) {
+  const row = el('tr', 'verb-example no-print');
+  row.hidden = true;
+  const cell = el('td');
+  cell.colSpan = PERSONS.length + 1;
+  const box = el('div', 'verb-example-box');
+  box.append(greek('p', 'verb-example-el', example.el), el('p', 'verb-example-de', example.de));
+  cell.append(box);
+  row.append(cell);
+  return row;
 }
 
 function verbTable(verb) {
@@ -22,7 +36,20 @@ function verbTable(verb) {
     const forms = verb.formen[tense.key];
     if (!forms) continue;
     const row = el('tr');
-    row.append(el('th', 'verb-table-tense', tense.name));
+    const example = verb.beispiele?.[tense.key];
+    const exampleRow = example ? exampleLine(example) : null;
+    const tenseCell = el('th', 'verb-table-tense');
+    if (exampleRow) {
+      const toggle = button(tense.name, 'tense-toggle', () => {
+        exampleRow.hidden = !exampleRow.hidden;
+        toggle.setAttribute('aria-expanded', String(!exampleRow.hidden));
+      });
+      toggle.setAttribute('aria-expanded', 'false');
+      tenseCell.append(toggle);
+    } else {
+      tenseCell.textContent = tense.name;
+    }
+    row.append(tenseCell);
     const cells = PERSONS.map(() => el('td'));
     // The imperative has only "du" and "ihr": its forms go into those two columns.
     tense.persons.forEach((person, i) => {
@@ -30,6 +57,7 @@ function verbTable(verb) {
     });
     row.append(...cells);
     tbody.append(row);
+    if (exampleRow) tbody.append(exampleRow);
   }
   table.append(head, tbody);
   return table;

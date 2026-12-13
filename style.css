@@ -463,6 +463,13 @@ button.verb-mic { width: 100%; margin-top: 8px; }
 .verb-table thead th { font-size: 14px; color: var(--muted); }
 .verb-table-tense { font-size: 14px; font-weight: 600; min-width: 8em; position: sticky; left: 0; background: var(--surface); }
 .verb-table-form { white-space: nowrap; }
+.tense-toggle { min-height: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--accent); text-align: left; cursor: pointer; }
+.tense-toggle::after { content: " ▾"; }
+.tense-toggle[aria-expanded="true"]::after { content: " ▴"; }
+.verb-example td { background: var(--accent-soft); }
+.verb-example-box { position: sticky; left: 8px; width: max-content; max-width: min(calc(100vw - 56px), 600px); }
+.verb-example-box p { margin: 0; }
+.verb-example-de { color: var(--muted); font-size: 14px; }
 .verb-print-el { font-weight: 700; }
 
 /* Learning plan */
@@ -592,6 +599,8 @@ button.big { min-height: 50px; font-size: 17px; }
   .verb-table th, .verb-table td { padding: 2pt 3pt; border: 0.5pt solid #777; color: #000; background: #fff; }
   .verb-table thead th { font-size: 8pt; border-bottom: 1.5pt solid #000; }
   .verb-table-tense { position: static; min-width: 0; width: 17%; font-size: 8pt; }
+  .verb-table-tense .tense-toggle { display: inline !important; color: #000; }
+  .tense-toggle::after { content: none; }
   .verb-table-form, .verb-table-form[lang="el"] { font-size: 9.5pt; white-space: normal; }
   /* Learning plan: plain text, tables in full width, checkboxes small. */
   .plan { line-height: 1.35; }

@@ -72,6 +72,27 @@ function validateVerb(verb, index, seenIds) {
       }
     });
   }
+  errors.push(...validateExamples(verb, label));
+  return errors;
+}
+
+// beispiele (optional): je Zeit ein Satz { el, de }; nur für Zeiten, die das Verb in formen hat.
+function validateExamples(verb, label) {
+  const beispiele = verb.beispiele;
+  if (beispiele === undefined) return [];
+  if (beispiele === null || typeof beispiele !== 'object' || Array.isArray(beispiele)) {
+    return [`${label}: "beispiele" ist kein Objekt.`];
+  }
+  const errors = [];
+  for (const [key, satz] of Object.entries(beispiele)) {
+    if (!(key in verb.formen)) {
+      errors.push(`${label}: Beispiel für "${key}", aber das Verb hat diese Zeit nicht.`);
+    } else if (satz === null || typeof satz !== 'object' || !isFilled(satz.el) || !isFilled(satz.de)) {
+      errors.push(`${label}: Beispiel für "${key}" braucht "el" und "de".`);
+    } else if (!GREEK_LETTER.test(satz.el)) {
+      errors.push(`${label}: Beispiel für "${key}" enthält keinen griechischen Buchstaben.`);
+    }
+  }
   return errors;
 }
 
