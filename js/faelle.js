@@ -169,3 +169,28 @@ export function fullSentence(satz) {
   const text = gapText(satz);
   return satz.el.replace(GAP, () => text);
 }
+
+/** Teilt eine Option in Artikel (erstes Wort, auch στον/στη/στο …) und Nomen (der Rest). */
+export function splitOption(option) {
+  const text = option.trim();
+  const at = text.indexOf(' ');
+  return at < 0 ? { artikel: '', nomen: text } : { artikel: text.slice(0, at), nomen: text.slice(at + 1).trim() };
+}
+
+/** Die verschiedenen Artikel und Nomenformen aus den Optionen eines Satzes, in Optionsreihenfolge. */
+export function optionParts(satz) {
+  const parts = satz.optionen.map(splitOption);
+  return {
+    artikel: [...new Set(parts.map((p) => p.artikel))],
+    nomen: [...new Set(parts.map((p) => p.nomen))],
+  };
+}
+
+const GREEK_CASES = { Nominativ: 'Ονομαστική', Akkusativ: 'Αιτιατική', Genitiv: 'Γενική', Vokativ: 'Κλητική' };
+
+/** Der Fall des Etiketts auf Griechisch, mit Zahl: „Αιτιατική πληθυντικού“. Leer bei unbekanntem Fall. */
+export function greekCaseName(etikett) {
+  const name = GREEK_CASES[caseOf(etikett)];
+  if (!name) return '';
+  return `${name} ${/Plural/.test(etikett) ? 'πληθυντικού' : 'ενικού'}`;
+}

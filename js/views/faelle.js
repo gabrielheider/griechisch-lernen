@@ -2,7 +2,9 @@
 import { app, commit, navigate, onLeave } from '../main.js';
 import { localDate, rate } from '../scheduler.js';
 import { touchDay } from '../store.js';
-import { buildCaseRound, caseItems, caseRoundCounts, fullSentence, gapText, GAP } from '../faelle.js';
+import {
+  buildCaseRound, caseItems, caseRoundCounts, fullSentence, gapText, GAP, splitOption, optionParts, greekCaseName,
+} from '../faelle.js';
 import { withSpeaker, TURN_GUARD_MS } from './modes.js';
 import { stat, progress, renderSummary } from './roundparts.js';
 import { el, button, ignoreEarlyTaps } from './dom.js';
@@ -144,14 +146,50 @@ function showSummary(r) {
 // ---------------------------------------------------------------------------------------
 // Eine Aufgabe: Satz mit Lücke, Optionen, danach Auflösung.
 
-function sentenceNode(satz, filled) {
+// The gap shows what is picked so far; after checking it shows the solution.
+function sentenceNode(satz, gapContent, filled) {
   const [before, after] = satz.el.split(GAP);
   const line = el('p', 'case-sentence');
   line.lang = 'el';
-  const gap = el('span', filled ? 'case-gap filled' : 'case-gap', filled ? gapText(satz) : '');
-  if (!filled) gap.setAttribute('aria-label', 'Lücke');
+  const gap = el('span', filled ? 'case-gap filled' : 'case-gap', gapContent);
   line.append(document.createTextNode(before), gap, document.createTextNode(after));
-  return line;
+  return { line, gap };
+}
+
+// One column of buttons (articles or noun forms); one of them can be picked, and changed.
+function pickColumn(title, values, onChange) {
+  const col = el('div', 'case-col');
+  col.append(el('p', 'case-col-title', title));
+  let picked = null;
+  const buttons = values.map((value) => {
+    const b = el('button', 'choice', value);
+    b.type = 'button';
+    b.lang = 'el';
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => {
+      picked = value;
+      for (const other of buttons) {
+        other.classList.toggle('selected', other === b);
+        other.setAttribute('aria-pressed', String(other === b));
+      }
+      onChange();
+    });
+    col.append(b);
+    return b;
+  });
+  return {
+    col,
+    picked: () => picked,
+    // Locks the column: the right value turns green, a wrong pick red.
+    resolve(solution) {
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        b.classList.remove('selected');
+        if (values[i] === solution) b.classList.add('correct');
+        else if (values[i] === picked) b.classList.add('wrong');
+      });
+    },
+  };
 }
 
 function renderCaseTask(container, satz, done) {
@@ -160,36 +198,46 @@ function renderCaseTask(container, satz, done) {
   container.append(body, answers);
 
   const sentenceBox = el('div', 'case-sentence-box');
-  sentenceBox.append(sentenceNode(satz, false));
-  const translation = el('p', 'case-de', satz.de);
-  body.append(sentenceBox, translation);
+  const open = sentenceNode(satz, '', false);
+  sentenceBox.append(open.line);
+  body.append(sentenceBox, el('p', 'case-de', satz.de));
 
-  const list = el('div', 'choices');
-  const options = shuffle(satz.optionen);
-  let chosen = false;
-  const optionButtons = options.map((option) => {
-    const b = el('button', 'choice', option);
-    b.type = 'button';
-    b.lang = 'el';
-    b.addEventListener('click', () => choose(option, b));
-    return b;
-  });
-  list.append(...optionButtons);
-  answers.append(list);
+  const parts = optionParts(satz);
+  const solution = splitOption(satz.luecke);
+  let checked = false;
+  const check = button('prüfen', 'primary', evaluate);
+  check.disabled = true;
+  const update = () => {
+    open.gap.textContent = [artikel.picked(), nomen.picked()].filter(Boolean).join(' ');
+    check.disabled = !(artikel.picked() && nomen.picked());
+  };
+  const artikel = pickColumn('Artikel', shuffle(parts.artikel), update);
+  const nomen = pickColumn('Nomen', shuffle(parts.nomen), update);
+  const grid = el('div', 'case-cols');
+  grid.append(artikel.col, nomen.col);
+  answers.append(grid, check);
 
-  function choose(option, chosenButton) {
-    if (chosen) return;
-    chosen = true;
-    const right = option === satz.luecke;
-    optionButtons.forEach((b, i) => {
-      b.disabled = true;
-      if (options[i] === satz.luecke) b.classList.add('correct');
-    });
-    if (!right) chosenButton.classList.add('wrong');
-    sentenceBox.replaceChildren(withSpeaker(sentenceNode(satz, true), fullSentence(satz)));
-    body.append(el('p', 'muted case-label', satz.etikett));
+  function evaluate() {
+    if (checked || !artikel.picked() || !nomen.picked()) return;
+    checked = true;
+    const right = artikel.picked() === solution.artikel && nomen.picked() === solution.nomen;
+    artikel.resolve(solution.artikel);
+    nomen.resolve(solution.nomen);
+    sentenceBox.replaceChildren(withSpeaker(sentenceNode(satz, gapText(satz), true).line, fullSentence(satz)));
+    // The case in German and, on its own line, in Greek (Greek text keeps its larger size).
+    const label = el('div', 'case-label');
+    label.append(el('p', 'muted', satz.etikett));
+    const greek = greekCaseName(satz.etikett);
+    if (greek) {
+      const greekNode = el('p', 'muted case-label-el', greek);
+      greekNode.lang = 'el';
+      label.append(greekNode);
+    }
+    const verdict = el('p', `feedback-title ${right ? 'good' : 'bad'}`, right ? 'richtig' : 'leider falsch');
+    verdict.setAttribute('role', 'status');
+    body.append(verdict, label);
     const rating = right ? 'gewusst' : 'nicht';
-    // "weiter" appears where the learner just tapped: the second tap of a double tap is ignored.
-    answers.append(button('weiter', 'primary', ignoreEarlyTaps(() => done(rating), TURN_GUARD_MS)));
+    // "weiter" takes the place of "prüfen": the second tap of a double tap is ignored.
+    check.replaceWith(button('weiter', 'primary', ignoreEarlyTaps(() => done(rating), TURN_GUARD_MS)));
   }
 }

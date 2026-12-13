@@ -615,4 +615,11 @@ button.big { min-height: 50px; font-size: 17px; }
 .case-gap { display: inline-block; min-width: 3.2em; padding: 0 6px; border-bottom: 3px solid var(--accent); text-align: center; }
 .case-gap.filled { border-bottom-color: var(--good); color: var(--good); font-weight: 600; }
 .case-de { margin: 8px 0 16px; color: var(--muted); }
-.case-label { margin: 0; font-size: 15px; }
+.case-label p { margin: 0; font-size: 15px; }
+.case-label p.case-label-el { font-size: 18px; }
+.case-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.case-col { display: flex; flex-direction: column; gap: 6px; }
+.case-col-title { margin: 0; color: var(--muted); font-size: 14px; }
+.case-col .choice { text-align: center; }
+.choice.selected { background: var(--accent-soft); border-color: var(--accent); border-width: 2px; font-weight: 600; }
+.feedback-title.bad { color: var(--bad); }
