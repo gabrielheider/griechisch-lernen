@@ -7,6 +7,7 @@ import { touchDay } from '../store.js';
 import {
   buildCaseRound, caseItems, caseRoundCounts, fullSentence, gapText, GAP, splitOption, optionParts, greekCaseName,
 } from '../faelle.js';
+import { REGELN } from '../regeln.js';
 import { withSpeaker, TURN_GUARD_MS } from './modes.js';
 import { stat, progress, renderSummary } from './roundparts.js';
 import { el, button, ignoreEarlyTaps } from './dom.js';
@@ -61,7 +62,42 @@ export function renderOverview(ex, container) {
     actions.append(el('p', 'muted center', 'Für heute ist alles erledigt.'));
   }
   actions.append(start, button(BACK_TEXT, 'secondary big', () => navigate('grammatik')));
+  const rule = ruleBox(ex);
+  if (rule) container.append(rule);
   container.append(actions);
+}
+
+// „Worum geht es?“: die Regel der Übung zum Aufklappen (Tabelle, Merksätze, Beispiele).
+function ruleBox(ex) {
+  const regel = REGELN[ex.key];
+  if (!regel) return null;
+  const box = el('details', 'rule');
+  box.append(el('summary', null, 'Worum geht es?'), el('p', null, regel.kurz));
+  if (regel.tabelle) {
+    const table = el('table', 'rule-table');
+    const head = el('tr');
+    head.append(...regel.tabelle.kopf.map((text) => el('th', null, text)));
+    table.append(head);
+    for (const zeile of regel.tabelle.zeilen) {
+      const row = el('tr');
+      row.append(el('th', null, zeile[0]), ...zeile.slice(1).map((text) => el('td', null, text)));
+      table.append(row);
+    }
+    const wrap = el('div', 'rule-table-wrap');
+    wrap.append(table);
+    box.append(wrap);
+  }
+  const list = el('ul', 'rule-points');
+  list.append(...regel.punkte.map((text) => el('li', null, text)));
+  box.append(list);
+  for (const beispiel of regel.beispiele) {
+    const line = el('p', 'rule-example');
+    const greek = el('span', 'rule-example-el', beispiel.el);
+    greek.lang = 'el';
+    line.append(greek, el('span', 'rule-example-de', beispiel.de));
+    box.append(line);
+  }
+  return box;
 }
 
 // ---------------------------------------------------------------------------------------

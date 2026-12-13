@@ -394,6 +394,17 @@ button.switch[aria-checked="true"] .switch-track::after { transform: translateX(
 button.verb-link { display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin: -8px 0 20px; text-align: left; color: var(--accent); font-weight: 600; }
 .verb-link-sub { color: var(--muted); font-size: 14px; font-weight: 400; }
 button.verb-link.faelle-link { margin-top: -12px; }
+.rule { margin: 4px 0 16px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.rule summary { cursor: pointer; font-weight: 600; color: var(--accent); min-height: 28px; }
+.rule p { margin: 10px 0; }
+.rule-table-wrap { overflow-x: auto; }
+.rule-table { border-collapse: collapse; font-size: 15px; }
+.rule-table th, .rule-table td { text-align: left; vertical-align: top; padding: 5px 8px; border: 1px solid var(--line); }
+.rule-table th { font-size: 13px; font-weight: 600; color: var(--muted); }
+.rule-points { margin: 10px 0; padding-left: 20px; }
+.rule-points li { margin-bottom: 6px; }
+.rule-example { display: flex; flex-direction: column; }
+.rule-example-de { color: var(--muted); font-size: 14px; }
 button.verb-link.grammar-row { margin: 0 0 10px; min-height: 56px; }
 .grammar-row .bar { align-self: stretch; margin-top: 6px; }
 .verb-next { margin: 0 0 10px; font-size: 19px; font-weight: 700; }
