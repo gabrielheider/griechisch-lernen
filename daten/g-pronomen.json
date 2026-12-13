@@ -1,0 +1,903 @@
+{
+  "saetze": [
+    {
+      "id": "pn-0001",
+      "stufe": "A1",
+      "gruppe": "με",
+      "el": "Δεν ξέρω τον δρόμο· ___ βοηθάει ο Νίκος.",
+      "luecke": "με",
+      "optionen": [
+        "με",
+        "μου",
+        "σου",
+        "της"
+      ],
+      "de": "Ich kenne den Weg nicht; Nikos hilft mir.",
+      "etikett": "βοηθάω + Akkusativ (nicht Dativ wie im Deutschen)"
+    },
+    {
+      "id": "pn-0002",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Γιώργο, ___ περιμένω έξω από το σχολείο.",
+      "luecke": "σε",
+      "optionen": [
+        "σε",
+        "σου",
+        "με",
+        "μας"
+      ],
+      "de": "Giorgos, ich warte vor der Schule auf dich.",
+      "etikett": "περιμένω + Akkusativ · 2. Person Singular (σε)"
+    },
+    {
+      "id": "pn-0003",
+      "stufe": "A1",
+      "gruppe": "τον",
+      "el": "Πού είναι ο Κώστας; ___ ψάχνω όλο το πρωί.",
+      "luecke": "τον",
+      "optionen": [
+        "τον",
+        "του",
+        "την",
+        "το"
+      ],
+      "de": "Wo ist Kostas? Ich suche ihn den ganzen Vormittag.",
+      "etikett": "Akkusativ · maskulin Singular (τον)"
+    },
+    {
+      "id": "pn-0004",
+      "stufe": "A1",
+      "gruppe": "μου",
+      "el": "Μένω στη Βιέννη και ___ τηλεφωνεί ο Νίκος κάθε Κυριακή.",
+      "luecke": "μου",
+      "optionen": [
+        "μου",
+        "με",
+        "σε",
+        "την"
+      ],
+      "de": "Ich wohne in Wien, und Nikos ruft mich jeden Sonntag an.",
+      "etikett": "τηλεφωνώ + Genitiv (anders als im Deutschen)"
+    },
+    {
+      "id": "pn-0005",
+      "stufe": "A1",
+      "gruppe": "την",
+      "el": "Η γιαγιά μένει στο χωριό και ___ επισκέπτομαι κάθε Σάββατο.",
+      "luecke": "την",
+      "optionen": [
+        "την",
+        "της",
+        "τον",
+        "τις"
+      ],
+      "de": "Oma wohnt im Dorf, und ich besuche sie jeden Samstag.",
+      "etikett": "Akkusativ · feminin Singular (την)"
+    },
+    {
+      "id": "pn-0006",
+      "stufe": "A1",
+      "gruppe": "του",
+      "el": "Ο Γιάννης έχει γενέθλια. Θα ___ αγοράσω ένα δώρο.",
+      "luecke": "του",
+      "optionen": [
+        "του",
+        "της",
+        "τους",
+        "τον"
+      ],
+      "de": "Giannis hat Geburtstag. Ich werde ihm ein Geschenk kaufen.",
+      "etikett": "Genitiv (wem?) · maskulin (του)"
+    },
+    {
+      "id": "pn-0007",
+      "stufe": "A1",
+      "gruppe": "το",
+      "el": "Το παιδί κλαίει. Ο πατέρας ___ παίρνει αγκαλιά.",
+      "luecke": "το",
+      "optionen": [
+        "το",
+        "του",
+        "τον",
+        "τα"
+      ],
+      "de": "Das Kind weint. Der Vater nimmt es auf den Arm.",
+      "etikett": "Akkusativ · neutrum Singular (το)"
+    },
+    {
+      "id": "pn-0008",
+      "stufe": "A1",
+      "gruppe": "μου",
+      "el": "Το βιβλίο; Ο Πέτρος ___ δάνεισε χθες.",
+      "luecke": "μου το",
+      "optionen": [
+        "μου το",
+        "το μου",
+        "με το",
+        "μου τον"
+      ],
+      "de": "Das Buch? Petros hat es mir gestern geliehen.",
+      "etikett": "wem? vor was? · μου το"
+    },
+    {
+      "id": "pn-0009",
+      "stufe": "A1",
+      "gruppe": "της",
+      "el": "Η Ελένη έχει γενέθλια. ___ στέλνω ένα μήνυμα.",
+      "luecke": "της",
+      "optionen": [
+        "της",
+        "του",
+        "την",
+        "τους"
+      ],
+      "de": "Eleni hat Geburtstag. Ich schicke ihr eine Nachricht.",
+      "etikett": "Genitiv (wem?) · feminin (της)"
+    },
+    {
+      "id": "pn-0010",
+      "stufe": "A1",
+      "gruppe": "μας",
+      "el": "Εμείς περιμένουμε στη στάση και ___ βλέπει ο οδηγός.",
+      "luecke": "μας",
+      "optionen": [
+        "μας",
+        "μου",
+        "σου",
+        "του"
+      ],
+      "de": "Wir warten an der Haltestelle, und der Fahrer sieht uns.",
+      "etikett": "Akkusativ · 1. Person Plural (μας)"
+    },
+    {
+      "id": "pn-0011",
+      "stufe": "A1",
+      "gruppe": "σου",
+      "el": "Γιώργο, ποιος ___ έδωσε αυτό το βιβλίο;",
+      "luecke": "σου",
+      "optionen": [
+        "σου",
+        "σε",
+        "με",
+        "τον"
+      ],
+      "de": "Giorgos, wer hat dir dieses Buch gegeben?",
+      "etikett": "δίνω + Genitiv (wem?) · σου"
+    },
+    {
+      "id": "pn-0012",
+      "stufe": "A1",
+      "gruppe": "σας",
+      "el": "Παιδιά, ο δάσκαλος ___ περιμένει στην τάξη.",
+      "luecke": "σας",
+      "optionen": [
+        "σας",
+        "σε",
+        "της",
+        "του"
+      ],
+      "de": "Kinder, der Lehrer wartet in der Klasse auf euch.",
+      "etikett": "Akkusativ · 2. Person Plural (σας)"
+    },
+    {
+      "id": "pn-0013",
+      "stufe": "A1",
+      "gruppe": "τους",
+      "el": "Οι γείτονες είναι καλοί και ___ ευχαριστώ για τη βοήθεια.",
+      "luecke": "τους",
+      "optionen": [
+        "τους",
+        "τις",
+        "τα",
+        "του"
+      ],
+      "de": "Die Nachbarn sind nett, und ich danke ihnen für die Hilfe.",
+      "etikett": "ευχαριστώ + Akkusativ (nicht Dativ wie im Deutschen)"
+    },
+    {
+      "id": "pn-0014",
+      "stufe": "A1",
+      "gruppe": "σου",
+      "el": "Θέλεις το ποδήλατο; Θα ___ δώσω αύριο.",
+      "luecke": "σου το",
+      "optionen": [
+        "σου το",
+        "το σου",
+        "σε το",
+        "σου τον"
+      ],
+      "de": "Willst du das Fahrrad? Ich gebe es dir morgen.",
+      "etikett": "wem? vor was? · σου το"
+    },
+    {
+      "id": "pn-0015",
+      "stufe": "A1",
+      "gruppe": "τις",
+      "el": "Οι φίλες μου έρχονται αύριο και ___ περιμένω στον σταθμό.",
+      "luecke": "τις",
+      "optionen": [
+        "τις",
+        "τους",
+        "τα",
+        "της"
+      ],
+      "de": "Meine Freundinnen kommen morgen, und ich warte am Bahnhof auf sie.",
+      "etikett": "Akkusativ · feminin Plural (τις)"
+    },
+    {
+      "id": "pn-0016",
+      "stufe": "A1",
+      "gruppe": "του",
+      "el": "Ο παππούς δεν ακούει καλά. ___ μιλάω δυνατά.",
+      "luecke": "του",
+      "optionen": [
+        "του",
+        "της",
+        "τον",
+        "τους"
+      ],
+      "de": "Opa hört nicht gut. Ich spreche laut mit ihm.",
+      "etikett": "μιλάω + Genitiv (wem?) · maskulin (του)"
+    },
+    {
+      "id": "pn-0017",
+      "stufe": "A1",
+      "gruppe": "τα",
+      "el": "Τα παπούτσια είναι παλιά και δεν ___ φοράω πια.",
+      "luecke": "τα",
+      "optionen": [
+        "τα",
+        "τις",
+        "τους",
+        "του"
+      ],
+      "de": "Die Schuhe sind alt, und ich trage sie nicht mehr.",
+      "etikett": "Akkusativ · neutrum Plural (τα)"
+    },
+    {
+      "id": "pn-0018",
+      "stufe": "A1",
+      "gruppe": "μας",
+      "el": "Εμείς μένουμε στην πόλη και ___ φέρνει μήλα η γιαγιά.",
+      "luecke": "μας",
+      "optionen": [
+        "μας",
+        "με",
+        "σε",
+        "την"
+      ],
+      "de": "Wir wohnen in der Stadt, und Oma bringt uns Äpfel.",
+      "etikett": "φέρνω + Genitiv (wem?) · 1. Person Plural (μας)"
+    },
+    {
+      "id": "pn-0019",
+      "stufe": "A1",
+      "gruppe": "με",
+      "el": "Εγώ περπατάω και ___ ακολουθεί ο σκύλος.",
+      "luecke": "με",
+      "optionen": [
+        "με",
+        "μου",
+        "σου",
+        "της"
+      ],
+      "de": "Ich gehe, und der Hund folgt mir.",
+      "etikett": "ακολουθώ + Akkusativ (nicht Dativ wie im Deutschen)"
+    },
+    {
+      "id": "pn-0020",
+      "stufe": "A1",
+      "gruppe": "της",
+      "el": "Η Σοφία είναι χαμένη. ___ εξηγώ πώς να πάει.",
+      "luecke": "της",
+      "optionen": [
+        "της",
+        "του",
+        "την",
+        "τους"
+      ],
+      "de": "Sofia hat sich verirrt. Ich erkläre ihr, wie sie gehen soll.",
+      "etikett": "εξηγώ + Genitiv (wem?) · feminin (της)"
+    },
+    {
+      "id": "pn-0021",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Θέλω να ___ ευχαριστήσω, Μαρία, για το δώρο.",
+      "luecke": "σε",
+      "optionen": [
+        "σε",
+        "σου",
+        "μου",
+        "της"
+      ],
+      "de": "Ich möchte dir danken, Maria, für das Geschenk.",
+      "etikett": "ευχαριστώ + Akkusativ (nicht Dativ wie im Deutschen)"
+    },
+    {
+      "id": "pn-0022",
+      "stufe": "A1",
+      "gruppe": "σου",
+      "el": "Γιώργο, ___ αρέσει ο ελληνικός καφές;",
+      "luecke": "σου",
+      "optionen": [
+        "σου",
+        "σε",
+        "μου",
+        "τον"
+      ],
+      "de": "Giorgos, schmeckt dir der griechische Kaffee?",
+      "etikett": "αρέσει + Genitiv (wem?) · σου"
+    },
+    {
+      "id": "pn-0023",
+      "stufe": "A1",
+      "gruppe": "σας",
+      "el": "Παιδιά, θα ___ δείξω το νέο μας σπίτι.",
+      "luecke": "σας",
+      "optionen": [
+        "σας",
+        "σου",
+        "μας",
+        "σε"
+      ],
+      "de": "Kinder, ich zeige euch unser neues Haus.",
+      "etikett": "δείχνω + Genitiv (wem?) · 2. Person Plural (σας)"
+    },
+    {
+      "id": "pn-0024",
+      "stufe": "A1",
+      "gruppe": "τον",
+      "el": "Ο Πέτρος είναι άρρωστος. Θα ___ επισκεφτώ αύριο.",
+      "luecke": "τον",
+      "optionen": [
+        "τον",
+        "του",
+        "την",
+        "τους"
+      ],
+      "de": "Petros ist krank. Ich werde ihn morgen besuchen.",
+      "etikett": "Akkusativ · maskulin Singular (τον)"
+    },
+    {
+      "id": "pn-0025",
+      "stufe": "A1",
+      "gruppe": "μου",
+      "el": "Ήμουν στην Κρήτη και ___ άρεσε πολύ το νησί.",
+      "luecke": "μου",
+      "optionen": [
+        "μου",
+        "με",
+        "σε",
+        "τον"
+      ],
+      "de": "Ich war auf Kreta, und die Insel hat mir sehr gefallen.",
+      "etikett": "αρέσει + Genitiv (wem?) · μου"
+    },
+    {
+      "id": "pn-0026",
+      "stufe": "A1",
+      "gruppe": "της",
+      "el": "Η Μαρία έχασε το κλειδί· ___ έφερε πίσω ο γείτονας.",
+      "luecke": "της το",
+      "optionen": [
+        "της το",
+        "το της",
+        "του το",
+        "της τον"
+      ],
+      "de": "Maria hat den Schlüssel verloren; der Nachbar hat ihn ihr zurückgebracht.",
+      "etikett": "wem? vor was? · της το"
+    },
+    {
+      "id": "pn-0027",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Μαρία, δεν ___ ακούω· μίλα πιο δυνατά.",
+      "luecke": "σε",
+      "optionen": [
+        "σε",
+        "σου",
+        "με",
+        "της"
+      ],
+      "de": "Maria, ich höre dich nicht; sprich lauter.",
+      "etikett": "ακούω + Akkusativ · 2. Person Singular (σε)"
+    },
+    {
+      "id": "pn-0028",
+      "stufe": "A1",
+      "gruppe": "τους",
+      "el": "Οι τουρίστες ψάχνουν ξενοδοχείο. ___ δείχνει ο οδηγός τον δρόμο.",
+      "luecke": "τους",
+      "optionen": [
+        "τους",
+        "του",
+        "της",
+        "τις"
+      ],
+      "de": "Die Touristen suchen ein Hotel. Der Fahrer zeigt ihnen den Weg.",
+      "etikett": "δείχνω + Genitiv (wem?) · Plural (τους)"
+    },
+    {
+      "id": "pn-0029",
+      "stufe": "A1",
+      "gruppe": "την",
+      "el": "Η Άννα δεν έχει αμάξι· ___ πάει ο Πέτρος στη δουλειά.",
+      "luecke": "την",
+      "optionen": [
+        "την",
+        "της",
+        "τον",
+        "τους"
+      ],
+      "de": "Anna hat kein Auto. Petros bringt sie zur Arbeit.",
+      "etikett": "Akkusativ · feminin Singular (την)"
+    },
+    {
+      "id": "pn-0030",
+      "stufe": "A1",
+      "gruppe": "μου",
+      "el": "Δώσε ___ το νερό, σε παρακαλώ· διψάω.",
+      "luecke": "μου",
+      "optionen": [
+        "μου",
+        "με",
+        "σου",
+        "της"
+      ],
+      "de": "Gib mir das Wasser, bitte; ich habe Durst.",
+      "etikett": "δίνω + Genitiv (wem?) · μου (nach dem Imperativ)"
+    },
+    {
+      "id": "pn-0031",
+      "stufe": "A1",
+      "gruppe": "μας",
+      "el": "Το κλειδί ___ έδωσε χθες ο μεσίτης.",
+      "luecke": "μας το",
+      "optionen": [
+        "μας το",
+        "το μας",
+        "μας τα",
+        "με το"
+      ],
+      "de": "Den Schlüssel hat uns der Makler gestern gegeben.",
+      "etikett": "wem? vor was? · μας το"
+    },
+    {
+      "id": "pn-0032",
+      "stufe": "A1",
+      "gruppe": "το",
+      "el": "Το ψωμί είναι φρέσκο. Θα ___ φάω με τυρί.",
+      "luecke": "το",
+      "optionen": [
+        "το",
+        "του",
+        "τον",
+        "τα"
+      ],
+      "de": "Das Brot ist frisch. Ich werde es mit Käse essen.",
+      "etikett": "Akkusativ · neutrum Singular (το)"
+    },
+    {
+      "id": "pn-0033",
+      "stufe": "A1",
+      "gruppe": "του",
+      "el": "Ο Νίκος είναι νέος· ___ δείχνουν όλοι τη δουλειά.",
+      "luecke": "του",
+      "optionen": [
+        "του",
+        "της",
+        "τον",
+        "τους"
+      ],
+      "de": "Nikos ist jung; alle zeigen ihm die Arbeit.",
+      "etikett": "δείχνω + Genitiv (wem?) · maskulin (του)"
+    },
+    {
+      "id": "pn-0034",
+      "stufe": "A1",
+      "gruppe": "τους",
+      "el": "Οι εργάτες δουλεύουν στο χωράφι και ___ πληρώνει ο ιδιοκτήτης.",
+      "luecke": "τους",
+      "optionen": [
+        "τους",
+        "τις",
+        "τα",
+        "του"
+      ],
+      "de": "Die Arbeiter arbeiten auf dem Feld, und der Besitzer bezahlt sie.",
+      "etikett": "πληρώνω + Akkusativ · maskulin Plural (τους)"
+    },
+    {
+      "id": "pn-0035",
+      "stufe": "A1",
+      "gruppe": "μου",
+      "el": "Πήρα ένα δέμα· ___ έστειλε ελιές ο Μανώλης.",
+      "luecke": "μου",
+      "optionen": [
+        "μου",
+        "με",
+        "σε",
+        "την"
+      ],
+      "de": "Ich habe ein Paket bekommen; Manolis hat mir Oliven geschickt.",
+      "etikett": "στέλνω + Genitiv (wem?) · μου"
+    },
+    {
+      "id": "pn-0036",
+      "stufe": "A1",
+      "gruppe": "τις",
+      "el": "Οι ελιές είναι έτοιμες· αύριο ___ μαζεύουμε.",
+      "luecke": "τις",
+      "optionen": [
+        "τις",
+        "τους",
+        "τα",
+        "της"
+      ],
+      "de": "Die Oliven sind reif; morgen ernten wir sie.",
+      "etikett": "Akkusativ · feminin Plural (τις)"
+    },
+    {
+      "id": "pn-0037",
+      "stufe": "A1",
+      "gruppe": "σου",
+      "el": "Μαρία, ___ στέλνει χαιρετίσματα ο Νίκος.",
+      "luecke": "σου",
+      "optionen": [
+        "σου",
+        "σε",
+        "με",
+        "την"
+      ],
+      "de": "Maria, Nikos schickt dir Grüße.",
+      "etikett": "στέλνω + Genitiv (wem?) · σου"
+    },
+    {
+      "id": "pn-0038",
+      "stufe": "A1",
+      "gruppe": "σου",
+      "el": "Ο καφές; ___ φέρνει αμέσως ο σερβιτόρος, Γιώργο.",
+      "luecke": "σου τον",
+      "optionen": [
+        "σου τον",
+        "τον σου",
+        "σου την",
+        "σου το"
+      ],
+      "de": "Der Kaffee? Der Kellner bringt ihn dir gleich, Giorgos.",
+      "etikett": "wem? vor was? · σου τον"
+    },
+    {
+      "id": "pn-0039",
+      "stufe": "A1",
+      "gruppe": "τα",
+      "el": "Τα κλειδιά; ___ έχασα στο λεωφορείο.",
+      "luecke": "τα",
+      "optionen": [
+        "τα",
+        "τις",
+        "τους",
+        "το"
+      ],
+      "de": "Die Schlüssel? Ich habe sie im Bus verloren.",
+      "etikett": "Akkusativ · neutrum Plural (τα)"
+    },
+    {
+      "id": "pn-0040",
+      "stufe": "A1",
+      "gruppe": "μας",
+      "el": "Τελειώσαμε το φαγητό και ___ έφερε ο σερβιτόρος τον λογαριασμό.",
+      "luecke": "μας",
+      "optionen": [
+        "μας",
+        "με",
+        "σε"
+      ],
+      "de": "Wir waren mit dem Essen fertig, und der Kellner brachte uns die Rechnung.",
+      "etikett": "φέρνω + Genitiv (wem?) · 1. Person Plural (μας)"
+    },
+    {
+      "id": "pn-0041",
+      "stufe": "A1",
+      "gruppe": "του",
+      "el": "Ο Κώστας θέλει το κινητό. ___ δίνει αύριο η μαμά.",
+      "luecke": "του το",
+      "optionen": [
+        "του το",
+        "το του",
+        "της το",
+        "του τα"
+      ],
+      "de": "Kostas will das Handy. Die Mama gibt es ihm morgen.",
+      "etikett": "wem? vor was? · του το"
+    },
+    {
+      "id": "pn-0042",
+      "stufe": "A1",
+      "gruppe": "σας",
+      "el": "Αύριο θα ___ τηλεφωνήσω, παιδιά, για το πρόγραμμα.",
+      "luecke": "σας",
+      "optionen": [
+        "σας",
+        "σου",
+        "σε",
+        "με"
+      ],
+      "de": "Morgen rufe ich euch an, Kinder, wegen des Programms.",
+      "etikett": "τηλεφωνώ + Genitiv (anders als im Deutschen)"
+    },
+    {
+      "id": "pn-0043",
+      "stufe": "A1",
+      "gruppe": "τους",
+      "el": "Οι γείτονες έφυγαν. Θα ___ γράψω ένα γράμμα.",
+      "luecke": "τους",
+      "optionen": [
+        "τους",
+        "του",
+        "της",
+        "τον"
+      ],
+      "de": "Die Nachbarn sind weggezogen. Ich werde ihnen einen Brief schreiben.",
+      "etikett": "γράφω + Genitiv (wem?) · Plural (τους)"
+    },
+    {
+      "id": "pn-0044",
+      "stufe": "A1",
+      "gruppe": "με",
+      "el": "Βοήθησέ ___ με τις σακούλες, είναι πολύ βαριές.",
+      "luecke": "με",
+      "optionen": [
+        "με",
+        "μου",
+        "σου",
+        "της"
+      ],
+      "de": "Hilf mir mit den Taschen, sie sind sehr schwer.",
+      "etikett": "βοηθάω + Akkusativ (nach dem Imperativ: βοήθησέ με)"
+    },
+    {
+      "id": "pn-0045",
+      "stufe": "A1",
+      "gruppe": "τον",
+      "el": "Ο πατέρας κόβει ξύλα· ___ βοηθάει ο γιος.",
+      "luecke": "τον",
+      "optionen": [
+        "τον",
+        "του",
+        "την",
+        "το"
+      ],
+      "de": "Der Vater hackt Holz; der Sohn hilft ihm.",
+      "etikett": "βοηθάω + Akkusativ (nicht Dativ wie im Deutschen)"
+    },
+    {
+      "id": "pn-0046",
+      "stufe": "A1",
+      "gruppe": "της",
+      "el": "Η Άννα ρωτάει την ώρα και ___ λέω: έξι.",
+      "luecke": "της",
+      "optionen": [
+        "της",
+        "την",
+        "του",
+        "τους"
+      ],
+      "de": "Anna fragt nach der Uhrzeit, und ich sage ihr: sechs.",
+      "etikett": "λέω + Genitiv (wem?) · feminin (της)"
+    },
+    {
+      "id": "pn-0047",
+      "stufe": "A1",
+      "gruppe": "μου",
+      "el": "Μαθαίνω ελληνικά και ___ εξηγεί η δασκάλα κάθε λέξη.",
+      "luecke": "μου",
+      "optionen": [
+        "μου",
+        "με",
+        "σε",
+        "τον"
+      ],
+      "de": "Ich lerne Griechisch, und die Lehrerin erklärt mir jedes Wort.",
+      "etikett": "εξηγώ + Genitiv (wem?) · μου"
+    },
+    {
+      "id": "pn-0048",
+      "stufe": "A1",
+      "gruppe": "σου",
+      "el": "Πέτρο, ___ έφερα το βιβλίο που ζήτησες.",
+      "luecke": "σου",
+      "optionen": [
+        "σου",
+        "σε",
+        "μου",
+        "με"
+      ],
+      "de": "Petros, ich habe dir das Buch gebracht, das du verlangt hast.",
+      "etikett": "φέρνω + Genitiv (wem?) · σου"
+    },
+    {
+      "id": "pn-0049",
+      "stufe": "A1",
+      "gruppe": "σας",
+      "el": "Κύριοι, ___ ευχαριστώ πολύ για τη βοήθεια.",
+      "luecke": "σας",
+      "optionen": [
+        "σας",
+        "σου",
+        "μου",
+        "μας"
+      ],
+      "de": "Meine Herren, ich danke Ihnen sehr für die Hilfe.",
+      "etikett": "ευχαριστώ + Akkusativ (nicht Dativ wie im Deutschen)"
+    },
+    {
+      "id": "pn-0050",
+      "stufe": "A1",
+      "gruppe": "τους",
+      "el": "Τα παιδιά θέλουν το γάλα τους. ___ φέρνει τώρα η μητέρα.",
+      "luecke": "τους το",
+      "optionen": [
+        "τους το",
+        "το τους",
+        "τους τα",
+        "του το"
+      ],
+      "de": "Die Kinder wollen ihre Milch. Die Mutter bringt sie ihnen jetzt.",
+      "etikett": "wem? vor was? · τους το"
+    },
+    {
+      "id": "pn-0051",
+      "stufe": "A1",
+      "gruppe": "μας",
+      "el": "Εμείς είμαστε καινούριοι και ___ έφεραν οι γείτονες ψωμί.",
+      "luecke": "μας",
+      "optionen": [
+        "μας",
+        "με",
+        "σε",
+        "την"
+      ],
+      "de": "Wir sind neu, und die Nachbarn haben uns Brot gebracht.",
+      "etikett": "φέρνω + Genitiv (wem?) · 1. Person Plural (μας)"
+    },
+    {
+      "id": "pn-0052",
+      "stufe": "A1",
+      "gruppe": "σας",
+      "el": "Κύριε Νίκο, το δέμα; ___ έφερε ο ταχυδρόμος το πρωί.",
+      "luecke": "σας το",
+      "optionen": [
+        "σας το",
+        "το σας",
+        "σας τα",
+        "με το"
+      ],
+      "de": "Herr Nikos, das Paket? Der Postbote hat es Ihnen heute früh gebracht.",
+      "etikett": "wem? vor was? · σας το"
+    },
+    {
+      "id": "pn-0053",
+      "stufe": "A1",
+      "gruppe": "του",
+      "el": "Ο Στέφανος έχει πονοκέφαλο. ___ φέρνω ένα χάπι.",
+      "luecke": "του",
+      "optionen": [
+        "του",
+        "της",
+        "τον",
+        "τους"
+      ],
+      "de": "Stefanos hat Kopfschmerzen. Ich bringe ihm eine Tablette.",
+      "etikett": "Genitiv (wem?) · maskulin (του)"
+    },
+    {
+      "id": "pn-0054",
+      "stufe": "A1",
+      "gruppe": "μου",
+      "el": "Η μπλούζα; ___ αγόρασε η γιαγιά στην αγορά.",
+      "luecke": "μου την",
+      "optionen": [
+        "μου την",
+        "την μου",
+        "μου το",
+        "μου τις"
+      ],
+      "de": "Der Pulli? Oma hat ihn mir auf dem Markt gekauft.",
+      "etikett": "wem? vor was? · μου την"
+    },
+    {
+      "id": "pn-0055",
+      "stufe": "A1",
+      "gruppe": "του",
+      "el": "Ο Νίκος θέλει την τούρτα. ___ αγοράζει η Άννα.",
+      "luecke": "του την",
+      "optionen": [
+        "του την",
+        "την του",
+        "της την",
+        "του τον"
+      ],
+      "de": "Nikos will die Torte. Anna kauft sie ihm.",
+      "etikett": "wem? vor was? · του την"
+    },
+    {
+      "id": "pn-0056",
+      "stufe": "A1",
+      "gruppe": "της",
+      "el": "Η Μαρία ξέχασε τα γυαλιά. ___ φέρνει ο γιος.",
+      "luecke": "της τα",
+      "optionen": [
+        "της τα",
+        "τα της",
+        "του τα",
+        "της το"
+      ],
+      "de": "Maria hat die Brille vergessen. Der Sohn bringt sie ihr.",
+      "etikett": "wem? vor was? · της τα"
+    },
+    {
+      "id": "pn-0057",
+      "stufe": "A1",
+      "gruppe": "μας",
+      "el": "Οι σαλάτες; ___ φέρνει ο σερβιτόρος τώρα.",
+      "luecke": "μας τις",
+      "optionen": [
+        "μας τις",
+        "τις μας",
+        "μας τα",
+        "με τις"
+      ],
+      "de": "Die Salate? Der Kellner bringt sie uns jetzt.",
+      "etikett": "wem? vor was? · μας τις"
+    },
+    {
+      "id": "pn-0058",
+      "stufe": "A1",
+      "gruppe": "μας",
+      "el": "Μη ___ περιμένετε, θα αργήσουμε.",
+      "luecke": "μας",
+      "optionen": [
+        "μας",
+        "μου",
+        "σου",
+        "σας"
+      ],
+      "de": "Wartet nicht auf uns, wir werden später kommen.",
+      "etikett": "περιμένω + Akkusativ · 1. Person Plural (μας)"
+    },
+    {
+      "id": "pn-0059",
+      "stufe": "A1",
+      "gruppe": "της",
+      "el": "Η Ελένη είναι άρρωστη. Θα ___ τηλεφωνήσω το βράδυ.",
+      "luecke": "της",
+      "optionen": [
+        "της",
+        "την",
+        "του",
+        "τους"
+      ],
+      "de": "Eleni ist krank. Ich rufe sie heute Abend an.",
+      "etikett": "τηλεφωνώ + Genitiv (anders als im Deutschen)"
+    },
+    {
+      "id": "pn-0060",
+      "stufe": "A1",
+      "gruppe": "με",
+      "el": "Ήμουν άρρωστος και ___ εξέτασε χθες ο γιατρός.",
+      "luecke": "με",
+      "optionen": [
+        "με",
+        "μου",
+        "σου",
+        "της"
+      ],
+      "de": "Ich war krank, und der Arzt hat mich gestern untersucht.",
+      "etikett": "Akkusativ · 1. Person Singular (με)"
+    }
+  ]
+}

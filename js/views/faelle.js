@@ -1,4 +1,6 @@
-// Fälle: Lückensätze, Übersicht und Runde. Satzdaten werden nur mit textContent geschrieben.
+// Lückensatz-Übungen (Fälle und die Grammatikübungen): Übersicht und Runde. Satzdaten werden nur mit
+// textContent geschrieben. Alle Übungen nutzen dieselbe Ansicht; die Beschreibung aus grammatik.js legt
+// Titel, Spalten und Ansichtsnamen fest.
 import { app, commit, navigate, onLeave } from '../main.js';
 import { localDate, rate } from '../scheduler.js';
 import { touchDay } from '../store.js';
@@ -10,10 +12,14 @@ import { stat, progress, renderSummary } from './roundparts.js';
 import { el, button, ignoreEarlyTaps } from './dom.js';
 
 let cround = null;
+const BACK_TEXT = 'zurück zur Grammatik';
 
-export function caseLoadError() {
-  const [first] = app.faelleFehler;
-  return first ? `Die Fälle konnten nicht geladen werden: ${first.grund}` : '';
+// Sätze und Ladefehler einer Übung.
+const dataOf = (ex) => app.uebungen[ex.key] ?? { saetze: [], fehler: [] };
+
+function loadError(ex) {
+  const [first] = dataOf(ex).fehler;
+  return first ? `${ex.loadErrorText}: ${first.grund}` : '';
 }
 
 function shuffle(list) {
@@ -25,27 +31,28 @@ function shuffle(list) {
   return out;
 }
 
-/** Startseite der Fälle. */
-export function renderCases(container) {
-  container.append(el('h1', null, 'Fälle'));
-  const error = caseLoadError();
+/** Startseite einer Übung. */
+export function renderOverview(ex, container) {
+  container.append(el('h1', null, ex.title));
+  const error = loadError(ex);
   if (error) {
     container.append(
       el('p', 'error-line', error),
-      button('zurück zu den Verben', 'secondary big', () => navigate('verbs')),
+      button(BACK_TEXT, 'secondary big', () => navigate('grammatik')),
     );
     return;
   }
   const today = localDate(new Date());
-  const items = caseItems(app.faelle, app.state);
-  const { next, fresh, due, moreDue } = caseRoundCounts(app.faelle, app.state, today);
+  const sentences = dataOf(ex).saetze;
+  const items = caseItems(sentences, app.state);
+  const { next, fresh, due, moreDue } = caseRoundCounts(sentences, app.state, today);
   const stats = el('div', 'stats verb-stats');
   stats.append(stat(next - fresh, 'fällig'), stat(fresh, 'neu'));
-  container.append(el('p', 'verb-next', `Nächste Runde: ${next} Aufgaben`), stats);
+  container.append(el('p', 'verb-next', `Nächste Runde: ${next} ${next === 1 ? 'Aufgabe' : 'Aufgaben'}`), stats);
   if (moreDue) container.append(el('p', 'muted verb-due-total', `${due} fällig insgesamt`));
 
   const actions = el('div', 'actions');
-  const start = button('Runde starten', 'primary big', () => navigate('faelleround'));
+  const start = button('Runde starten', 'primary big', () => navigate(ex.roundView));
   if (items.length === 0) {
     start.disabled = true;
     actions.append(el('p', 'muted center', 'Keine Sätze für diese Stufe.'));
@@ -53,26 +60,27 @@ export function renderCases(container) {
     start.disabled = true;
     actions.append(el('p', 'muted center', 'Für heute ist alles erledigt.'));
   }
-  actions.append(start, button('zurück zu den Verben', 'secondary big', () => navigate('verbs')));
+  actions.append(start, button(BACK_TEXT, 'secondary big', () => navigate('grammatik')));
   container.append(actions);
 }
 
 // ---------------------------------------------------------------------------------------
 // Runde
 
-export function renderCaseRound(container) {
+export function renderRound(ex, container) {
   const today = localDate(new Date());
-  const tasks = caseLoadError() ? [] : buildCaseRound(app.faelle, app.state, today);
+  const tasks = loadError(ex) ? [] : buildCaseRound(dataOf(ex).saetze, app.state, today);
   if (tasks.length === 0) {
     cround = null;
     container.append(
       el('p', 'placeholder', 'Heute ist kein Satz fällig und es gibt keine neuen mehr.'),
-      button('zurück', 'primary big', () => navigate('faelle')),
+      button('zurück', 'primary big', () => navigate(ex.view)),
     );
     return;
   }
   if (!commit(touchDay(app.state, today))) return; // another tab saved: home is shown
   cround = {
+    ex,
     container,
     tasks,
     index: 0,
@@ -99,7 +107,7 @@ function showTask(r) {
   const item = r.tasks[r.index];
   const box = el('div', 'step verb-task');
   r.container.append(progress('Aufgabe', r.index, r.tasks.length, undoOf(r)), box);
-  renderCaseTask(box, item.satz, (rating) => finishTask(r, item, rating));
+  renderTask(box, r.ex, item.satz, (rating) => finishTask(r, item, rating));
 }
 
 function finishTask(r, item, rating) {
@@ -136,8 +144,8 @@ function showSummary(r) {
       ['nicht gewusst', counts.nicht],
     ],
     actions: [
-      button('noch eine Runde', 'secondary big', () => navigate('faelleround')),
-      button('fertig', 'primary big', () => navigate('faelle')),
+      button('noch eine Runde', 'secondary big', () => navigate(r.ex.roundView)),
+      button('fertig', 'primary big', () => navigate(r.ex.view)),
     ],
   });
   cround = null;
@@ -156,7 +164,7 @@ function sentenceNode(satz, gapContent, filled) {
   return { line, gap };
 }
 
-// One column of buttons (articles or noun forms); one of them can be picked, and changed.
+// One column of buttons (articles, noun forms or other options); one of them can be picked, and changed.
 function pickColumn(title, values, onChange) {
   const col = el('div', 'case-col');
   col.append(el('p', 'case-col-title', title));
@@ -192,7 +200,8 @@ function pickColumn(title, values, onChange) {
   };
 }
 
-function renderCaseTask(container, satz, done) {
+// Picking from options: one column per entry of ex.spalten (two columns split article and noun/adjective).
+function renderTask(container, ex, satz, done) {
   const body = el('div', 'step-body');
   const answers = el('div', 'step-answers');
   container.append(body, answers);
@@ -202,32 +211,34 @@ function renderCaseTask(container, satz, done) {
   sentenceBox.append(open.line);
   body.append(sentenceBox, el('p', 'case-de', satz.de));
 
-  const parts = optionParts(satz);
-  const solution = splitOption(satz.luecke);
+  const split = ex.spalten.length === 2;
+  const parts = split ? optionParts(satz) : null;
+  const solutions = split ? Object.values(splitOption(satz.luecke)) : [satz.luecke];
   let checked = false;
   const check = button('prüfen', 'primary', evaluate);
   check.disabled = true;
   const update = () => {
-    open.gap.textContent = [artikel.picked(), nomen.picked()].filter(Boolean).join(' ');
-    check.disabled = !(artikel.picked() && nomen.picked());
+    open.gap.textContent = columns.map((c) => c.picked()).filter(Boolean).join(' ');
+    check.disabled = !columns.every((c) => c.picked());
   };
-  const artikel = pickColumn('Artikel', shuffle(parts.artikel), update);
-  const nomen = pickColumn('Nomen', shuffle(parts.nomen), update);
-  const grid = el('div', 'case-cols');
-  grid.append(artikel.col, nomen.col);
+  const columns = split
+    ? [pickColumn(ex.spalten[0], shuffle(parts.artikel), update), pickColumn(ex.spalten[1], shuffle(parts.nomen), update)]
+    : [pickColumn(ex.spalten[0], shuffle(satz.optionen), update)];
+  const grid = el('div', split ? 'case-cols' : 'case-cols single');
+  grid.append(...columns.map((c) => c.col));
   answers.append(grid, check);
 
   function evaluate() {
-    if (checked || !artikel.picked() || !nomen.picked()) return;
+    if (checked || !columns.every((c) => c.picked())) return;
     checked = true;
-    const right = artikel.picked() === solution.artikel && nomen.picked() === solution.nomen;
-    artikel.resolve(solution.artikel);
-    nomen.resolve(solution.nomen);
+    const right = columns.every((c, i) => c.picked() === solutions[i]);
+    columns.forEach((c, i) => c.resolve(solutions[i]));
     sentenceBox.replaceChildren(withSpeaker(sentenceNode(satz, gapText(satz), true).line, fullSentence(satz)));
-    // The case in German and, on its own line, in Greek (Greek text keeps its larger size).
+    // The etikett in German and, where the exercise wants it, the case on its own line in Greek
+    // (Greek text keeps its larger size).
     const label = el('div', 'case-label');
     label.append(el('p', 'muted', satz.etikett));
-    const greek = greekCaseName(satz.etikett);
+    const greek = ex.fallname ? greekCaseName(satz.etikett) : '';
     if (greek) {
       const greekNode = el('p', 'muted case-label-el', greek);
       greekNode.lang = 'el';

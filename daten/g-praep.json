@@ -1,0 +1,873 @@
+{
+  "saetze": [
+    {
+      "id": "pp-0001",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Ο Πέτρος μένει ___ Βιέννη.",
+      "luecke": "στη",
+      "optionen": [
+        "στη",
+        "στο",
+        "στον",
+        "στα"
+      ],
+      "de": "Peter wohnt in Wien.",
+      "etikett": "σε + τη = στη · wo? (Stadt mit Artikel)"
+    },
+    {
+      "id": "pp-0002",
+      "stufe": "A1",
+      "gruppe": "χωρίς",
+      "el": "Πίνω καφέ ___ ζάχαρη, δεν μου αρέσει γλυκός.",
+      "luecke": "χωρίς",
+      "optionen": [
+        "χωρίς",
+        "με",
+        "για"
+      ],
+      "de": "Ich trinke Kaffee ohne Zucker, süß mag ich ihn nicht.",
+      "etikett": "χωρίς · ohne"
+    },
+    {
+      "id": "pp-0003",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Το καλοκαίρι πάμε διακοπές ___ Ελλάδα.",
+      "luecke": "στην",
+      "optionen": [
+        "στην",
+        "στον",
+        "στο",
+        "στα"
+      ],
+      "de": "Im Sommer fahren wir auf Urlaub nach Griechenland.",
+      "etikett": "σε + την = στην · wohin? (Land mit Artikel)"
+    },
+    {
+      "id": "pp-0004",
+      "stufe": "A1",
+      "gruppe": "για",
+      "el": "Αγόρασα λουλούδια ___ μητέρα μου, γιατί έχει γενέθλια.",
+      "luecke": "για τη",
+      "optionen": [
+        "για τη",
+        "κάτω από τη",
+        "μέχρι τη"
+      ],
+      "de": "Ich habe Blumen für meine Mutter gekauft, weil sie Geburtstag hat.",
+      "etikett": "για · für wen?"
+    },
+    {
+      "id": "pp-0005",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Πηγαίνω ___ φούρνο να αγοράσω ψωμί.",
+      "luecke": "στον",
+      "optionen": [
+        "στον",
+        "στην",
+        "στο",
+        "στους"
+      ],
+      "de": "Ich gehe in die Bäckerei, um Brot zu kaufen.",
+      "etikett": "σε + τον = στον · wohin?"
+    },
+    {
+      "id": "pp-0006",
+      "stufe": "A1",
+      "gruppe": "από",
+      "el": "Ο Νίκος γυρίζει ___ δουλειά στις έξι.",
+      "luecke": "από τη",
+      "optionen": [
+        "από τη",
+        "με τη",
+        "κάτω από τη"
+      ],
+      "de": "Nikos kommt um sechs von der Arbeit zurück.",
+      "etikett": "από · woher?"
+    },
+    {
+      "id": "pp-0007",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Η γιαγιά μου μένει ___ χωριό.",
+      "luecke": "στο",
+      "optionen": [
+        "στο",
+        "στον",
+        "στη",
+        "στα"
+      ],
+      "de": "Meine Oma wohnt im Dorf.",
+      "etikett": "σε + το = στο · wo?"
+    },
+    {
+      "id": "pp-0008",
+      "stufe": "A1",
+      "gruppe": "απέναντι από",
+      "el": "Το φαρμακείο είναι ___ σχολείο, στην άλλη πλευρά του δρόμου.",
+      "luecke": "απέναντι από το",
+      "optionen": [
+        "απέναντι από το",
+        "κάτω από το",
+        "μέσα στο"
+      ],
+      "de": "Die Apotheke ist gegenüber der Schule, auf der anderen Straßenseite.",
+      "etikett": "απέναντι από · gegenüber"
+    },
+    {
+      "id": "pp-0009",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Τα παιδιά παίζουν ___ κήπο.",
+      "luecke": "στον",
+      "optionen": [
+        "στον",
+        "στο",
+        "στην"
+      ],
+      "de": "Die Kinder spielen im Garten.",
+      "etikett": "σε + τον = στον · wo?"
+    },
+    {
+      "id": "pp-0010",
+      "stufe": "A1",
+      "gruppe": "μαζί με",
+      "el": "Τρώω ___ φίλους μου, δεν θέλω να είμαι μόνος.",
+      "luecke": "μαζί με τους",
+      "optionen": [
+        "μαζί με τους",
+        "χωρίς τους",
+        "από τους"
+      ],
+      "de": "Ich esse mit meinen Freunden zusammen, ich will nicht allein sein.",
+      "etikett": "μαζί με · gemeinsam mit"
+    },
+    {
+      "id": "pp-0011",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Η μητέρα μου δουλεύει ___ σχολείο.",
+      "luecke": "στο",
+      "optionen": [
+        "στο",
+        "στον",
+        "στη",
+        "στα"
+      ],
+      "de": "Meine Mutter arbeitet in der Schule.",
+      "etikett": "σε + το = στο · wo?"
+    },
+    {
+      "id": "pp-0012",
+      "stufe": "A1",
+      "gruppe": "πριν από",
+      "el": "Πλένω τα χέρια μου ___ φαγητό, πριν καθίσω στο τραπέζι.",
+      "luecke": "πριν από το",
+      "optionen": [
+        "πριν από το",
+        "μετά από το",
+        "κάτω από το"
+      ],
+      "de": "Ich wasche mir die Hände vor dem Essen, bevor ich mich an den Tisch setze.",
+      "etikett": "πριν από · zeitlich vorher"
+    },
+    {
+      "id": "pp-0013",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Αύριο πάω ___ Αθήνα για δουλειά.",
+      "luecke": "στην",
+      "optionen": [
+        "στην",
+        "στον",
+        "στο",
+        "στις"
+      ],
+      "de": "Morgen fahre ich beruflich nach Athen.",
+      "etikett": "σε + την = στην · wohin? (Stadt)"
+    },
+    {
+      "id": "pp-0014",
+      "stufe": "A1",
+      "gruppe": "μέχρι",
+      "el": "Περιμένω ___ εννιά και μετά φεύγω.",
+      "luecke": "μέχρι τις",
+      "optionen": [
+        "μέχρι τις",
+        "χωρίς τις",
+        "με τις"
+      ],
+      "de": "Ich warte bis neun und gehe dann.",
+      "etikett": "μέχρι · bis (zeitlich)"
+    },
+    {
+      "id": "pp-0015",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Το κινητό μου είναι ___ τσάντα.",
+      "luecke": "στην",
+      "optionen": [
+        "στην",
+        "στο",
+        "στον",
+        "στα"
+      ],
+      "de": "Mein Handy ist in der Tasche.",
+      "etikett": "σε + την = στην · wo?"
+    },
+    {
+      "id": "pp-0016",
+      "stufe": "A1",
+      "gruppe": "από",
+      "el": "Το ελαιόλαδο που αγοράζω είναι ___ Κρήτη.",
+      "luecke": "από την",
+      "optionen": [
+        "από την",
+        "με την",
+        "κάτω από την"
+      ],
+      "de": "Das Olivenöl, das ich kaufe, ist aus Kreta.",
+      "etikett": "από · woher? (Herkunft)"
+    },
+    {
+      "id": "pp-0017",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Το μεσημέρι τρώμε ___ κουζίνα.",
+      "luecke": "στην",
+      "optionen": [
+        "στην",
+        "στο",
+        "στον",
+        "στους"
+      ],
+      "de": "Mittags essen wir in der Küche.",
+      "etikett": "σε + την = στην · wo?"
+    },
+    {
+      "id": "pp-0018",
+      "stufe": "A1",
+      "gruppe": "με",
+      "el": "Κόβω το ψωμί ___ μαχαίρι.",
+      "luecke": "με το",
+      "optionen": [
+        "με το",
+        "από το",
+        "για το"
+      ],
+      "de": "Ich schneide das Brot mit dem Messer.",
+      "etikett": "με · womit? (Werkzeug)"
+    },
+    {
+      "id": "pp-0019",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Ο δάσκαλος μιλάει ___ μαθητές.",
+      "luecke": "στους",
+      "optionen": [
+        "στους",
+        "στις",
+        "στον",
+        "στα"
+      ],
+      "de": "Der Lehrer spricht zu den Schülern.",
+      "etikett": "σε + τους = στους · zu wem?"
+    },
+    {
+      "id": "pp-0020",
+      "stufe": "A1",
+      "gruppe": "χωρίς",
+      "el": "Η σούπα ___ αλάτι δεν έχει γεύση.",
+      "luecke": "χωρίς",
+      "optionen": [
+        "χωρίς",
+        "με",
+        "για"
+      ],
+      "de": "Die Suppe ohne Salz hat keinen Geschmack.",
+      "etikett": "χωρίς · ohne"
+    },
+    {
+      "id": "pp-0021",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Το λεωφορείο φεύγει ___ πέντε.",
+      "luecke": "στις",
+      "optionen": [
+        "στις",
+        "στα",
+        "στην",
+        "στους"
+      ],
+      "de": "Der Bus fährt um fünf ab.",
+      "etikett": "σε + τις = στις · Uhrzeit (um fünf)"
+    },
+    {
+      "id": "pp-0022",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Βάζω το γάλα ___ ψυγείο, για να μείνει κρύο.",
+      "luecke": "στο",
+      "optionen": [
+        "στο",
+        "από το",
+        "με το"
+      ],
+      "de": "Ich stelle die Milch in den Kühlschrank, damit sie kalt bleibt.",
+      "etikett": "σε + το = στο · wohin?"
+    },
+    {
+      "id": "pp-0023",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Το μάθημα αρχίζει ___ μία.",
+      "luecke": "στη",
+      "optionen": [
+        "στη",
+        "στις",
+        "στο",
+        "στα"
+      ],
+      "de": "Der Unterricht beginnt um eins.",
+      "etikett": "σε + τη = στη · Uhrzeit (um eins)"
+    },
+    {
+      "id": "pp-0024",
+      "stufe": "A1",
+      "gruppe": "κάτω από",
+      "el": "Το σκυλί κρύβεται ___ κρεβάτι, γιατί φοβάται.",
+      "luecke": "κάτω από το",
+      "optionen": [
+        "κάτω από το",
+        "μέχρι το",
+        "χωρίς το"
+      ],
+      "de": "Der Hund versteckt sich unter dem Bett, weil er Angst hat.",
+      "etikett": "κάτω από · unter"
+    },
+    {
+      "id": "pp-0025",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Η Μαρία δίνει ένα δώρο ___ αδερφή της.",
+      "luecke": "στην",
+      "optionen": [
+        "στην",
+        "στον",
+        "στο",
+        "στις"
+      ],
+      "de": "Maria gibt ihrer Schwester ein Geschenk.",
+      "etikett": "σε + την = στην · wem?"
+    },
+    {
+      "id": "pp-0026",
+      "stufe": "A1",
+      "gruppe": "έξω από",
+      "el": "Σε περιμένω ___ σπίτι, δεν μπαίνω μέσα.",
+      "luecke": "έξω από το",
+      "optionen": [
+        "έξω από το",
+        "μέσα στο",
+        "με το"
+      ],
+      "de": "Ich warte vor dem Haus auf dich, ich gehe nicht hinein.",
+      "etikett": "έξω από · außerhalb, vor"
+    },
+    {
+      "id": "pp-0027",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Τα Χριστούγεννα πάμε ___ βουνό.",
+      "luecke": "στο",
+      "optionen": [
+        "στο",
+        "στον",
+        "στη",
+        "στα"
+      ],
+      "de": "Zu Weihnachten fahren wir in die Berge.",
+      "etikett": "σε + το = στο · wohin?"
+    },
+    {
+      "id": "pp-0028",
+      "stufe": "A1",
+      "gruppe": "μέσα σε",
+      "el": "Τα ψάρια ζουν ___ νερό.",
+      "luecke": "μέσα στο",
+      "optionen": [
+        "μέσα στο",
+        "έξω από το",
+        "χωρίς το"
+      ],
+      "de": "Fische leben im Wasser.",
+      "etikett": "μέσα σε · innerhalb, in"
+    },
+    {
+      "id": "pp-0029",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Ο παππούς μαζεύει ελιές ___ ελαιώνα.",
+      "luecke": "στον",
+      "optionen": [
+        "στον",
+        "στην",
+        "στο",
+        "στους"
+      ],
+      "de": "Opa erntet Oliven im Olivenhain.",
+      "etikett": "σε + τον = στον · wo?"
+    },
+    {
+      "id": "pp-0030",
+      "stufe": "A1",
+      "gruppe": "με",
+      "el": "Μιλάω ___ γείτονα για τον καιρό.",
+      "luecke": "με τον",
+      "optionen": [
+        "με τον",
+        "κάτω από τον",
+        "μέχρι τον"
+      ],
+      "de": "Ich spreche mit dem Nachbarn über das Wetter.",
+      "etikett": "με · mit wem?"
+    },
+    {
+      "id": "pp-0031",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Η αδερφή μου ζει ___ Λονδίνο.",
+      "luecke": "στο",
+      "optionen": [
+        "στο",
+        "στον",
+        "στη",
+        "στα"
+      ],
+      "de": "Meine Schwester lebt in London.",
+      "etikett": "σε + το = στο · wo? (Stadt)"
+    },
+    {
+      "id": "pp-0032",
+      "stufe": "A1",
+      "gruppe": "για",
+      "el": "Ετοιμάζω χυμό ___ παιδιά, εγώ πίνω νερό.",
+      "luecke": "για τα",
+      "optionen": [
+        "για τα",
+        "κάτω από τα",
+        "μέχρι τα"
+      ],
+      "de": "Ich mache Saft für die Kinder, ich trinke Wasser.",
+      "etikett": "για · für wen?"
+    },
+    {
+      "id": "pp-0033",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Τα Σάββατα πηγαίνω ___ μαγαζιά για ψώνια.",
+      "luecke": "στα",
+      "optionen": [
+        "στα",
+        "στις",
+        "στους",
+        "στο"
+      ],
+      "de": "Samstags gehe ich zum Einkaufen in die Geschäfte.",
+      "etikett": "σε + τα = στα · wohin? (Plural)"
+    },
+    {
+      "id": "pp-0034",
+      "stufe": "A1",
+      "gruppe": "μετά από",
+      "el": "Πάμε για καφέ ___ μάθημα, όταν τελειώσουμε.",
+      "luecke": "μετά από το",
+      "optionen": [
+        "μετά από το",
+        "πριν από το",
+        "κάτω από το"
+      ],
+      "de": "Wir gehen nach dem Unterricht auf einen Kaffee, wenn wir fertig sind.",
+      "etikett": "μετά από · zeitlich nachher"
+    },
+    {
+      "id": "pp-0035",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Βάζω τα ρούχα ___ βαλίτσες.",
+      "luecke": "στις",
+      "optionen": [
+        "στις",
+        "στα",
+        "στους",
+        "στην"
+      ],
+      "de": "Ich lege die Kleider in die Koffer.",
+      "etikett": "σε + τις = στις · wohin? (Plural)"
+    },
+    {
+      "id": "pp-0036",
+      "stufe": "A1",
+      "gruppe": "με",
+      "el": "Πηγαίνουμε στη Θεσσαλονίκη ___ τρένο.",
+      "luecke": "με το",
+      "optionen": [
+        "με το",
+        "κάτω από το",
+        "μέχρι το"
+      ],
+      "de": "Wir fahren mit dem Zug nach Thessaloniki.",
+      "etikett": "με · womit? (Verkehrsmittel)"
+    },
+    {
+      "id": "pp-0037",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Ο Νίκος δείχνει τις φωτογραφίες ___ φίλους του.",
+      "luecke": "στους",
+      "optionen": [
+        "στους",
+        "στις",
+        "στα",
+        "στον"
+      ],
+      "de": "Nikos zeigt seinen Freunden die Fotos.",
+      "etikett": "σε + τους = στους · wem?"
+    },
+    {
+      "id": "pp-0038",
+      "stufe": "A1",
+      "gruppe": "από",
+      "el": "Το λεωφορείο φεύγει ___ στάση κάθε μισή ώρα.",
+      "luecke": "από τη",
+      "optionen": [
+        "από τη",
+        "μέχρι τη",
+        "με τη"
+      ],
+      "de": "Der Bus fährt jede halbe Stunde von der Haltestelle ab.",
+      "etikett": "από · woher? (Ausgangspunkt)"
+    },
+    {
+      "id": "pp-0039",
+      "stufe": "A1",
+      "gruppe": "από",
+      "el": "Ο Μάρκος είναι ___ Αυστρία.",
+      "luecke": "από την",
+      "optionen": [
+        "από την",
+        "από τον",
+        "από το",
+        "από τα"
+      ],
+      "de": "Markus ist aus Österreich.",
+      "etikett": "από + την · woher? (Land mit Artikel)"
+    },
+    {
+      "id": "pp-0040",
+      "stufe": "A1",
+      "gruppe": "για",
+      "el": "Αυτό το φάρμακο είναι ___ πονοκέφαλο.",
+      "luecke": "για τον",
+      "optionen": [
+        "για τον",
+        "κάτω από τον",
+        "μέχρι τον"
+      ],
+      "de": "Dieses Medikament ist gegen Kopfschmerzen.",
+      "etikett": "για · wofür? (Zweck)"
+    },
+    {
+      "id": "pp-0041",
+      "stufe": "A1",
+      "gruppe": "με",
+      "el": "Ο αδερφός μου πηγαίνει στη δουλειά ___ μηχανή.",
+      "luecke": "με τη",
+      "optionen": [
+        "με τη",
+        "με το",
+        "με τον",
+        "με τα"
+      ],
+      "de": "Mein Bruder fährt mit dem Motorrad zur Arbeit.",
+      "etikett": "με + τη · womit? (Verkehrsmittel)"
+    },
+    {
+      "id": "pp-0042",
+      "stufe": "A1",
+      "gruppe": "μέσα σε",
+      "el": "Βάζω τα λουλούδια ___ βάζο, για να έχουν νερό.",
+      "luecke": "μέσα στο",
+      "optionen": [
+        "μέσα στο",
+        "έξω από το",
+        "χωρίς το"
+      ],
+      "de": "Ich stelle die Blumen in die Vase, damit sie Wasser haben.",
+      "etikett": "μέσα σε · in (hinein)"
+    },
+    {
+      "id": "pp-0043",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Τα Χριστούγεννα πηγαίνουμε ___ γιαγιά μου.",
+      "luecke": "στη",
+      "optionen": [
+        "στη",
+        "στον",
+        "στο",
+        "στους"
+      ],
+      "de": "Zu Weihnachten gehen wir zu meiner Oma.",
+      "etikett": "σε + τη = στη · bei jemandem"
+    },
+    {
+      "id": "pp-0044",
+      "stufe": "A1",
+      "gruppe": "από",
+      "el": "Βγάζω τα ρούχα ___ βαλίτσα και τα βάζω στην ντουλάπα.",
+      "luecke": "από τη",
+      "optionen": [
+        "από τη",
+        "στη",
+        "με τη"
+      ],
+      "de": "Ich nehme die Kleider aus dem Koffer und lege sie in den Schrank.",
+      "etikett": "από · woraus? (heraus)"
+    },
+    {
+      "id": "pp-0045",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Ο γιος μου μένει απόψε ___ φίλο του.",
+      "luecke": "στον",
+      "optionen": [
+        "στον",
+        "στη",
+        "στο",
+        "στους"
+      ],
+      "de": "Mein Sohn bleibt heute Abend bei seinem Freund.",
+      "etikett": "σε + τον = στον · bei jemandem"
+    },
+    {
+      "id": "pp-0046",
+      "stufe": "A1",
+      "gruppe": "πάνω σε",
+      "el": "Η γάτα ξαπλώνει ___ καναπέ, δεν μπορώ να καθίσω.",
+      "luecke": "πάνω στον",
+      "optionen": [
+        "πάνω στον",
+        "κάτω από τον",
+        "έξω από τον"
+      ],
+      "de": "Die Katze legt sich auf das Sofa, ich kann mich nicht setzen.",
+      "etikett": "πάνω σε + τον = πάνω στον · auf"
+    },
+    {
+      "id": "pp-0047",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Τον Μάιο ταξιδεύουμε ___ Ιταλία.",
+      "luecke": "στην",
+      "optionen": [
+        "στην",
+        "στον",
+        "στο",
+        "στα"
+      ],
+      "de": "Im Mai reisen wir nach Italien.",
+      "etikett": "σε + την = στην · wohin? (Land mit Artikel)"
+    },
+    {
+      "id": "pp-0048",
+      "stufe": "A1",
+      "gruppe": "δίπλα σε",
+      "el": "Κάθομαι ___ αδερφό μου στο τραπέζι.",
+      "luecke": "δίπλα στον",
+      "optionen": [
+        "δίπλα στον",
+        "κάτω από τον",
+        "μέχρι τον"
+      ],
+      "de": "Ich sitze neben meinem Bruder am Tisch.",
+      "etikett": "δίπλα σε + τον = δίπλα στον · neben"
+    },
+    {
+      "id": "pp-0049",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Το Πάσχα πάμε ___ Κρήτη.",
+      "luecke": "στην",
+      "optionen": [
+        "στην",
+        "στον",
+        "στο",
+        "στις"
+      ],
+      "de": "Zu Ostern fahren wir nach Kreta.",
+      "etikett": "σε + την = στην · wohin? (Insel mit Artikel)"
+    },
+    {
+      "id": "pp-0050",
+      "stufe": "A1",
+      "gruppe": "κοντά σε",
+      "el": "Μένω ___ θάλασσα, πέντε λεπτά με τα πόδια.",
+      "luecke": "κοντά στη",
+      "optionen": [
+        "κοντά στη",
+        "μέσα στη",
+        "κάτω από τη"
+      ],
+      "de": "Ich wohne nahe am Meer, fünf Minuten zu Fuß.",
+      "etikett": "κοντά σε + τη = κοντά στη · nahe bei"
+    },
+    {
+      "id": "pp-0051",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Η Ελένη περιμένει ___ στάση το λεωφορείο.",
+      "luecke": "στη",
+      "optionen": [
+        "στη",
+        "στο",
+        "στον",
+        "στα"
+      ],
+      "de": "Eleni wartet an der Haltestelle auf den Bus.",
+      "etikett": "σε + τη = στη · wo?"
+    },
+    {
+      "id": "pp-0052",
+      "stufe": "A1",
+      "gruppe": "με",
+      "el": "Πηγαίνω στη δουλειά ___ πόδια, δεν παίρνω λεωφορείο.",
+      "luecke": "με τα",
+      "optionen": [
+        "με τα",
+        "από τα",
+        "για τα"
+      ],
+      "de": "Ich gehe zu Fuß zur Arbeit, ich nehme keinen Bus.",
+      "etikett": "με τα πόδια · zu Fuß"
+    },
+    {
+      "id": "pp-0053",
+      "stufe": "A1",
+      "gruppe": "δίπλα σε",
+      "el": "Το βιβλίο είναι ___ τηλέφωνο.",
+      "luecke": "δίπλα στο",
+      "optionen": [
+        "δίπλα στο",
+        "δίπλα στον",
+        "δίπλα στην",
+        "δίπλα στα"
+      ],
+      "de": "Das Buch liegt neben dem Telefon.",
+      "etikett": "δίπλα σε + το = δίπλα στο · neben"
+    },
+    {
+      "id": "pp-0054",
+      "stufe": "A1",
+      "gruppe": "για",
+      "el": "Σε ευχαριστώ ___ βοήθεια.",
+      "luecke": "για τη",
+      "optionen": [
+        "για τη",
+        "από τη",
+        "με τη"
+      ],
+      "de": "Ich danke dir für die Hilfe.",
+      "etikett": "ευχαριστώ για · danken für"
+    },
+    {
+      "id": "pp-0055",
+      "stufe": "A1",
+      "gruppe": "κοντά σε",
+      "el": "Το ξενοδοχείο είναι ___ σταθμό.",
+      "luecke": "κοντά στον",
+      "optionen": [
+        "κοντά στον",
+        "κοντά στην",
+        "κοντά στο",
+        "κοντά στους"
+      ],
+      "de": "Das Hotel ist nahe beim Bahnhof.",
+      "etikett": "κοντά σε + τον = κοντά στον · nahe bei"
+    },
+    {
+      "id": "pp-0056",
+      "stufe": "A1",
+      "gruppe": "από",
+      "el": "Το παιδί τρέχει ___ σχολείο μέχρι το σπίτι.",
+      "luecke": "από το",
+      "optionen": [
+        "από το",
+        "με το",
+        "για το"
+      ],
+      "de": "Das Kind läuft von der Schule bis nach Hause.",
+      "etikett": "από · woher? (Ausgangspunkt)"
+    },
+    {
+      "id": "pp-0057",
+      "stufe": "A1",
+      "gruppe": "πάνω σε",
+      "el": "Τα κλειδιά είναι ___ καρέκλα.",
+      "luecke": "πάνω στην",
+      "optionen": [
+        "πάνω στην",
+        "πάνω στον",
+        "πάνω στο",
+        "πάνω στις"
+      ],
+      "de": "Die Schlüssel liegen auf dem Sessel.",
+      "etikett": "πάνω σε + την = πάνω στην · auf"
+    },
+    {
+      "id": "pp-0058",
+      "stufe": "A1",
+      "gruppe": "σε",
+      "el": "Θα τελειώσω ___ δέκα λεπτά.",
+      "luecke": "σε",
+      "optionen": [
+        "σε",
+        "από",
+        "χωρίς"
+      ],
+      "de": "Ich werde in zehn Minuten fertig sein.",
+      "etikett": "σε · in (Zeitspanne bis zum Ende)"
+    },
+    {
+      "id": "pp-0059",
+      "stufe": "A1",
+      "gruppe": "μέσα σε",
+      "el": "Τα μανταρίνια είναι ___ καλάθι.",
+      "luecke": "μέσα στο",
+      "optionen": [
+        "μέσα στο",
+        "μέσα στον",
+        "μέσα στην",
+        "μέσα στα"
+      ],
+      "de": "Die Mandarinen sind im Korb.",
+      "etikett": "μέσα σε + το = μέσα στο · in"
+    },
+    {
+      "id": "pp-0060",
+      "stufe": "A1",
+      "gruppe": "με",
+      "el": "Η γιαγιά μαγειρεύει πάντα ___ ελαιόλαδο.",
+      "luecke": "με",
+      "optionen": [
+        "με",
+        "από",
+        "για"
+      ],
+      "de": "Oma kocht immer mit Olivenöl.",
+      "etikett": "με · womit? (Zutat)"
+    }
+  ]
+}

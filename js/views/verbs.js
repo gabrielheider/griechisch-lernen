@@ -92,7 +92,7 @@ export function renderVerbs(container) {
   const { next, fresh, due, moreDue } = verbRoundCounts(today);
   const stats = el('div', 'stats verb-stats');
   stats.append(stat(next - fresh, 'fällig'), stat(fresh, 'neu'));
-  container.append(el('p', 'verb-next', `Nächste Runde: ${next} Aufgaben`), stats);
+  container.append(el('p', 'verb-next', `Nächste Runde: ${next} ${next === 1 ? 'Aufgabe' : 'Aufgaben'}`), stats);
   if (moreDue) container.append(el('p', 'muted verb-due-total', `${due} fällig insgesamt`));
   container.append(modeChooser());
 
@@ -106,7 +106,7 @@ export function renderVerbs(container) {
     actions.append(el('p', 'muted center', 'Für heute ist alles erledigt.'));
   }
   actions.append(start, button('alle Tabellen als Liste', 'secondary big', () => navigate('verblist')));
-  if (app.faelle.length > 0 || app.faelleFehler.length > 0) actions.append(button('Fälle üben', 'secondary big', () => navigate('faelle')));
+  actions.append(button('Grammatik', 'secondary big', () => navigate('grammatik')));
   container.append(actions);
 }
 

@@ -1,0 +1,784 @@
+{
+  "saetze": [
+    {
+      "id": "as-0001",
+      "stufe": "A1",
+      "gruppe": "γράφω",
+      "el": "Σε πέντε λεπτά θα ___ το μήνυμα.",
+      "luecke": "γράψω",
+      "optionen": [
+        "γράψω",
+        "γράφω"
+      ],
+      "de": "In fünf Minuten werde ich die Nachricht schreiben.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0002",
+      "stufe": "A1",
+      "gruppe": "αγοράζω",
+      "el": "Αύριο στις πέντε θα ___ ψωμί από τον φούρνο.",
+      "luecke": "αγοράσω",
+      "optionen": [
+        "αγοράσω",
+        "αγοράζω"
+      ],
+      "de": "Morgen um fünf werde ich Brot beim Bäcker kaufen.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0003",
+      "stufe": "A1",
+      "gruppe": "πληρώνω",
+      "el": "Την Παρασκευή θα ___ τον λογαριασμό του ρεύματος.",
+      "luecke": "πληρώσω",
+      "optionen": [
+        "πληρώσω",
+        "πληρώνω"
+      ],
+      "de": "Am Freitag werde ich die Stromrechnung bezahlen.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0004",
+      "stufe": "A1",
+      "gruppe": "φεύγω",
+      "el": "Το τρένο θα ___ σε δέκα λεπτά.",
+      "luecke": "φύγει",
+      "optionen": [
+        "φύγει",
+        "φεύγει"
+      ],
+      "de": "Der Zug wird in zehn Minuten abfahren.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0005",
+      "stufe": "A1",
+      "gruppe": "τελειώνω",
+      "el": "Σήμερα θα ___ τη δουλειά μέχρι τις έξι.",
+      "luecke": "τελειώσω",
+      "optionen": [
+        "τελειώσω",
+        "τελειώνω"
+      ],
+      "de": "Heute werde ich die Arbeit bis sechs Uhr beenden.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0006",
+      "stufe": "A1",
+      "gruppe": "βρίσκω",
+      "el": "Αύριο θα ___ τα κλειδιά μου, είμαι σίγουρος.",
+      "luecke": "βρω",
+      "optionen": [
+        "βρω",
+        "βρίσκω"
+      ],
+      "de": "Morgen werde ich meine Schlüssel finden, da bin ich sicher.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0007",
+      "stufe": "A1",
+      "gruppe": "παίρνω",
+      "el": "Σήμερα το απόγευμα θα ___ ένα ταξί για το αεροδρόμιο.",
+      "luecke": "πάρω",
+      "optionen": [
+        "πάρω",
+        "παίρνω"
+      ],
+      "de": "Heute Nachmittag werde ich ein Taxi zum Flughafen nehmen.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0008",
+      "stufe": "A1",
+      "gruppe": "δίνω",
+      "el": "Μετά το μάθημα θα ___ το βιβλίο στη Μαρία.",
+      "luecke": "δώσω",
+      "optionen": [
+        "δώσω",
+        "δίνω"
+      ],
+      "de": "Nach dem Unterricht werde ich Maria das Buch geben.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0009",
+      "stufe": "A1",
+      "gruppe": "κόβω",
+      "el": "Σε λίγο θα ___ ένα κλαδί από την ελιά.",
+      "luecke": "κόψω",
+      "optionen": [
+        "κόψω",
+        "κόβω"
+      ],
+      "de": "Gleich werde ich einen Ast vom Olivenbaum abschneiden.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0010",
+      "stufe": "A1",
+      "gruppe": "φέρνω",
+      "el": "Την Κυριακή θα ___ ένα μπουκάλι κρασί στο πάρτι.",
+      "luecke": "φέρω",
+      "optionen": [
+        "φέρω",
+        "φέρνω"
+      ],
+      "de": "Am Sonntag werde ich eine Flasche Wein zur Party mitbringen.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0011",
+      "stufe": "A1",
+      "gruppe": "δουλεύω",
+      "el": "Από τη Δευτέρα θα ___ κάθε μέρα μέχρι τις έξι.",
+      "luecke": "δουλεύω",
+      "optionen": [
+        "δουλεύω",
+        "δουλέψω"
+      ],
+      "de": "Ab Montag werde ich jeden Tag bis sechs arbeiten.",
+      "etikett": "wiederholt (κάθε μέρα) · Präsensstamm"
+    },
+    {
+      "id": "as-0012",
+      "stufe": "A1",
+      "gruppe": "μαζεύω",
+      "el": "Τον Νοέμβριο θα ___ ελιές κάθε μέρα.",
+      "luecke": "μαζεύω",
+      "optionen": [
+        "μαζεύω",
+        "μαζέψω"
+      ],
+      "de": "Im November werde ich jeden Tag Oliven ernten.",
+      "etikett": "wiederholt (κάθε μέρα) · Präsensstamm"
+    },
+    {
+      "id": "as-0013",
+      "stufe": "A1",
+      "gruppe": "ποτίζω",
+      "el": "Κάθε βράδυ θα ___ τα λουλούδια στον κήπο.",
+      "luecke": "ποτίζω",
+      "optionen": [
+        "ποτίζω",
+        "ποτίσω"
+      ],
+      "de": "Jeden Abend werde ich die Blumen im Garten gießen.",
+      "etikett": "wiederholt (κάθε βράδυ) · Präsensstamm"
+    },
+    {
+      "id": "as-0014",
+      "stufe": "A1",
+      "gruppe": "διαβάζω",
+      "el": "Κάθε μέρα μετά το φαγητό θα ___ μισή ώρα ελληνικά.",
+      "luecke": "διαβάζω",
+      "optionen": [
+        "διαβάζω",
+        "διαβάσω"
+      ],
+      "de": "Jeden Tag nach dem Essen werde ich eine halbe Stunde Griechisch lernen.",
+      "etikett": "wiederholt (κάθε μέρα) · Präsensstamm"
+    },
+    {
+      "id": "as-0015",
+      "stufe": "A1",
+      "gruppe": "τρώω",
+      "el": "Κάθε Κυριακή θα ___ όλοι μαζί στη γιαγιά.",
+      "luecke": "τρώμε",
+      "optionen": [
+        "τρώμε",
+        "φάμε"
+      ],
+      "de": "Jeden Sonntag werden wir alle zusammen bei Oma essen.",
+      "etikett": "wiederholt (κάθε Κυριακή) · Präsensstamm"
+    },
+    {
+      "id": "as-0016",
+      "stufe": "A1",
+      "gruppe": "πίνω",
+      "el": "Στις διακοπές θα ___ καφέ κάθε πρωί στην πλατεία.",
+      "luecke": "πίνω",
+      "optionen": [
+        "πίνω",
+        "πιω"
+      ],
+      "de": "Im Urlaub werde ich jeden Morgen auf dem Platz Kaffee trinken.",
+      "etikett": "wiederholt (κάθε πρωί) · Präsensstamm"
+    },
+    {
+      "id": "as-0017",
+      "stufe": "A1",
+      "gruppe": "ακούω",
+      "el": "Στο χωριό θα ___ ειδήσεις στο ραδιόφωνο κάθε πρωί.",
+      "luecke": "ακούω",
+      "optionen": [
+        "ακούω",
+        "ακούσω"
+      ],
+      "de": "Im Dorf werde ich jeden Morgen im Radio Nachrichten hören.",
+      "etikett": "wiederholt (κάθε πρωί) · Präsensstamm"
+    },
+    {
+      "id": "as-0018",
+      "stufe": "A1",
+      "gruppe": "μένω",
+      "el": "Κάθε Σαββατοκύριακο θα ___ στο χωριό.",
+      "luecke": "μένω",
+      "optionen": [
+        "μένω",
+        "μείνω"
+      ],
+      "de": "Jedes Wochenende werde ich im Dorf bleiben.",
+      "etikett": "wiederholt (κάθε Σαββατοκύριακο) · Präsensstamm"
+    },
+    {
+      "id": "as-0019",
+      "stufe": "A1",
+      "gruppe": "μιλάω",
+      "el": "Κάθε μέρα θα ___ ελληνικά με τη γιαγιά.",
+      "luecke": "μιλάω",
+      "optionen": [
+        "μιλάω",
+        "μιλήσω"
+      ],
+      "de": "Jeden Tag werde ich mit Oma Griechisch sprechen.",
+      "etikett": "wiederholt (κάθε μέρα) · Präsensstamm"
+    },
+    {
+      "id": "as-0020",
+      "stufe": "A1",
+      "gruppe": "ξυπνάω",
+      "el": "Από αύριο θα ___ στις επτά κάθε πρωί.",
+      "luecke": "ξυπνάω",
+      "optionen": [
+        "ξυπνάω",
+        "ξυπνήσω"
+      ],
+      "de": "Ab morgen werde ich jeden Morgen um sieben aufwachen.",
+      "etikett": "wiederholt (κάθε πρωί) · Präsensstamm"
+    },
+    {
+      "id": "as-0021",
+      "stufe": "A1",
+      "gruppe": "λέω",
+      "el": "Θέλω να σου ___ ένα μυστικό πριν φύγεις.",
+      "luecke": "πω",
+      "optionen": [
+        "πω",
+        "λέω"
+      ],
+      "de": "Ich möchte dir ein Geheimnis verraten, bevor du gehst.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0022",
+      "stufe": "A1",
+      "gruppe": "βλέπω",
+      "el": "Πρέπει να ___ τον γιατρό αύριο.",
+      "luecke": "δω",
+      "optionen": [
+        "δω",
+        "βλέπω"
+      ],
+      "de": "Ich muss morgen den Arzt aufsuchen.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0023",
+      "stufe": "A1",
+      "gruppe": "βγάζω",
+      "el": "Θέλω να ___ μια φωτογραφία του χωριού τώρα.",
+      "luecke": "βγάλω",
+      "optionen": [
+        "βγάλω",
+        "βγάζω"
+      ],
+      "de": "Ich möchte jetzt ein Foto vom Dorf machen.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0024",
+      "stufe": "A1",
+      "gruppe": "βάζω",
+      "el": "Μπορείς να ___ το ψωμί στο τραπέζι τώρα;",
+      "luecke": "βάλεις",
+      "optionen": [
+        "βάλεις",
+        "βάζεις"
+      ],
+      "de": "Kannst du jetzt das Brot auf den Tisch stellen?",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0025",
+      "stufe": "A1",
+      "gruppe": "ανοίγω",
+      "el": "Μπορώ να ___ το παράθυρο, σε παρακαλώ;",
+      "luecke": "ανοίξω",
+      "optionen": [
+        "ανοίξω",
+        "ανοίγω"
+      ],
+      "de": "Kann ich bitte das Fenster öffnen?",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0026",
+      "stufe": "A1",
+      "gruppe": "φτάνω",
+      "el": "Αύριο θέλω να ___ στην Αθήνα πριν από τις οκτώ.",
+      "luecke": "φτάσω",
+      "optionen": [
+        "φτάσω",
+        "φτάνω"
+      ],
+      "de": "Morgen möchte ich vor acht Uhr in Athen ankommen.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0027",
+      "stufe": "A1",
+      "gruppe": "αφήνω",
+      "el": "Μην ξεχάσεις να ___ τα κλειδιά στο γραφείο σήμερα.",
+      "luecke": "αφήσεις",
+      "optionen": [
+        "αφήσεις",
+        "αφήνεις"
+      ],
+      "de": "Vergiss nicht, heute die Schlüssel im Büro zu lassen.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0028",
+      "stufe": "A1",
+      "gruppe": "τηλεφωνώ",
+      "el": "Θέλω να ___ στον γιατρό για ραντεβού σήμερα.",
+      "luecke": "τηλεφωνήσω",
+      "optionen": [
+        "τηλεφωνήσω",
+        "τηλεφωνώ"
+      ],
+      "de": "Ich möchte heute beim Arzt wegen eines Termins anrufen.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0029",
+      "stufe": "A1",
+      "gruppe": "κάθομαι",
+      "el": "Ήρθα νωρίς να ___ στην πρώτη σειρά.",
+      "luecke": "καθίσω",
+      "optionen": [
+        "καθίσω",
+        "κάθομαι"
+      ],
+      "de": "Ich bin früh gekommen, um mich in die erste Reihe zu setzen.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0030",
+      "stufe": "A1",
+      "gruppe": "έρχομαι",
+      "el": "Θα ήθελα να ___ και εγώ στο πάρτι την Παρασκευή.",
+      "luecke": "έρθω",
+      "optionen": [
+        "έρθω",
+        "έρχομαι"
+      ],
+      "de": "Ich würde am Freitag auch gern zur Party kommen.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0031",
+      "stufe": "A1",
+      "gruppe": "βρέχω",
+      "el": "Πάρε ομπρέλα, αρχίζει να ___.",
+      "luecke": "βρέχει",
+      "optionen": [
+        "βρέχει",
+        "βρέξει"
+      ],
+      "de": "Nimm einen Regenschirm mit, es fängt an zu regnen.",
+      "etikett": "nach αρχίζω να · immer Präsensstamm"
+    },
+    {
+      "id": "as-0032",
+      "stufe": "A1",
+      "gruppe": "γράφω",
+      "el": "Η γιαγιά συνεχίζει να ___ γράμματα στα εγγόνια της.",
+      "luecke": "γράφει",
+      "optionen": [
+        "γράφει",
+        "γράψει"
+      ],
+      "de": "Die Oma schreibt ihren Enkeln weiterhin Briefe.",
+      "etikett": "nach συνεχίζω να · immer Präsensstamm"
+    },
+    {
+      "id": "as-0033",
+      "stufe": "A1",
+      "gruppe": "καπνίζω",
+      "el": "Ο γιατρός είπε να σταματήσω να ___.",
+      "luecke": "καπνίζω",
+      "optionen": [
+        "καπνίζω",
+        "καπνίσω"
+      ],
+      "de": "Der Arzt hat gesagt, ich soll aufhören zu rauchen.",
+      "etikett": "nach σταματάω να · immer Präsensstamm"
+    },
+    {
+      "id": "as-0034",
+      "stufe": "A1",
+      "gruppe": "κολυμπάω",
+      "el": "Όταν ήμουν παιδί, μου άρεσε να ___ όλο το καλοκαίρι.",
+      "luecke": "κολυμπάω",
+      "optionen": [
+        "κολυμπάω",
+        "κολυμπήσω"
+      ],
+      "de": "Als ich ein Kind war, schwamm ich gern den ganzen Sommer.",
+      "etikett": "wiederholt (όλο το καλοκαίρι) · Präsensstamm"
+    },
+    {
+      "id": "as-0035",
+      "stufe": "A1",
+      "gruppe": "περπατάω",
+      "el": "Μου αρέσει να ___ στο χωριό κάθε απόγευμα.",
+      "luecke": "περπατάω",
+      "optionen": [
+        "περπατάω",
+        "περπατήσω"
+      ],
+      "de": "Ich gehe gern jeden Nachmittag im Dorf spazieren.",
+      "etikett": "wiederholt (κάθε απόγευμα) · Präsensstamm"
+    },
+    {
+      "id": "as-0036",
+      "stufe": "A1",
+      "gruppe": "κοιμάμαι",
+      "el": "Συνήθως προτιμώ να ___ νωρίς το βράδυ.",
+      "luecke": "κοιμάμαι",
+      "optionen": [
+        "κοιμάμαι",
+        "κοιμηθώ"
+      ],
+      "de": "Normalerweise gehe ich abends lieber früh schlafen.",
+      "etikett": "wiederholt (συνήθως) · Präsensstamm"
+    },
+    {
+      "id": "as-0037",
+      "stufe": "A1",
+      "gruppe": "τρέχω",
+      "el": "Μου αρέσει να ___ κάθε πρωί στο πάρκο.",
+      "luecke": "τρέχω",
+      "optionen": [
+        "τρέχω",
+        "τρέξω"
+      ],
+      "de": "Ich laufe gern jeden Morgen im Park.",
+      "etikett": "wiederholt (κάθε πρωί) · Präsensstamm"
+    },
+    {
+      "id": "as-0038",
+      "stufe": "A1",
+      "gruppe": "μαθαίνω",
+      "el": "Αρχίσαμε να ___ ελληνικά πριν από ένα μήνα.",
+      "luecke": "μαθαίνουμε",
+      "optionen": [
+        "μαθαίνουμε",
+        "μάθουμε"
+      ],
+      "de": "Wir haben vor einem Monat angefangen, Griechisch zu lernen.",
+      "etikett": "nach αρχίζω να · immer Präsensstamm"
+    },
+    {
+      "id": "as-0039",
+      "stufe": "A1",
+      "gruppe": "παίζω",
+      "el": "Τα παιδιά συνηθίζουν να ___ στην αυλή μετά το σχολείο.",
+      "luecke": "παίζουν",
+      "optionen": [
+        "παίζουν",
+        "παίξουν"
+      ],
+      "de": "Die Kinder spielen gewöhnlich nach der Schule im Hof.",
+      "etikett": "wiederholt (συνηθίζουν) · Präsensstamm"
+    },
+    {
+      "id": "as-0040",
+      "stufe": "A1",
+      "gruppe": "ψήνω",
+      "el": "Τις Κυριακές μου αρέσει να ___ ψάρι στη σχάρα.",
+      "luecke": "ψήνω",
+      "optionen": [
+        "ψήνω",
+        "ψήσω"
+      ],
+      "de": "Sonntags grille ich gern Fisch auf dem Rost.",
+      "etikett": "wiederholt (τις Κυριακές) · Präsensstamm"
+    },
+    {
+      "id": "as-0041",
+      "stufe": "A1",
+      "gruppe": "βλέπω",
+      "el": "Ξαφνικά ___ έναν φίλο στον δρόμο.",
+      "luecke": "είδα",
+      "optionen": [
+        "είδα",
+        "έβλεπα"
+      ],
+      "de": "Plötzlich sah ich einen Freund auf der Straße.",
+      "etikett": "einmalig in der Vergangenheit · Aorist"
+    },
+    {
+      "id": "as-0042",
+      "stufe": "A1",
+      "gruppe": "διαβάζω",
+      "el": "Μόλις ___ το γράμμα, τηλεφώνησα στη μητέρα μου.",
+      "luecke": "διάβασα",
+      "optionen": [
+        "διάβασα",
+        "διάβαζα"
+      ],
+      "de": "Sobald ich den Brief gelesen hatte, rief ich meine Mutter an.",
+      "etikett": "einmalig in der Vergangenheit · Aorist"
+    },
+    {
+      "id": "as-0043",
+      "stufe": "A1",
+      "gruppe": "παίρνω",
+      "el": "Χθες ___ ένα ταξί και πήγα στο αεροδρόμιο.",
+      "luecke": "πήρα",
+      "optionen": [
+        "πήρα",
+        "έπαιρνα"
+      ],
+      "de": "Gestern nahm ich ein Taxi und fuhr zum Flughafen.",
+      "etikett": "einmalig in der Vergangenheit · Aorist"
+    },
+    {
+      "id": "as-0044",
+      "stufe": "A1",
+      "gruppe": "πάω",
+      "el": "Πέρυσι ___ στην Κρήτη για πρώτη φορά.",
+      "luecke": "πήγα",
+      "optionen": [
+        "πήγα",
+        "πήγαινα"
+      ],
+      "de": "Letztes Jahr bin ich zum ersten Mal nach Kreta gefahren.",
+      "etikett": "einmalig in der Vergangenheit · Aorist"
+    },
+    {
+      "id": "as-0045",
+      "stufe": "A1",
+      "gruppe": "πίνω",
+      "el": "Σήμερα ___ τον καφέ μου σε πέντε λεπτά.",
+      "luecke": "ήπια",
+      "optionen": [
+        "ήπια",
+        "έπινα"
+      ],
+      "de": "Heute habe ich meinen Kaffee in fünf Minuten getrunken.",
+      "etikett": "einmalig in der Vergangenheit · Aorist"
+    },
+    {
+      "id": "as-0046",
+      "stufe": "A1",
+      "gruppe": "ξεχνάω",
+      "el": "Χθες ___ το πορτοφόλι μου στο λεωφορείο.",
+      "luecke": "ξέχασα",
+      "optionen": [
+        "ξέχασα",
+        "ξεχνούσα"
+      ],
+      "de": "Gestern habe ich meine Geldbörse im Bus vergessen.",
+      "etikett": "einmalig in der Vergangenheit · Aorist"
+    },
+    {
+      "id": "as-0047",
+      "stufe": "A1",
+      "gruppe": "ανοίγω",
+      "el": "Ξαφνικά η πόρτα ___ και μπήκε ο παππούς.",
+      "luecke": "άνοιξε",
+      "optionen": [
+        "άνοιξε",
+        "άνοιγε"
+      ],
+      "de": "Plötzlich ging die Tür auf und der Großvater kam herein.",
+      "etikett": "einmalig in der Vergangenheit · Aorist"
+    },
+    {
+      "id": "as-0048",
+      "stufe": "A1",
+      "gruppe": "κοιμάμαι",
+      "el": "Χθες το βράδυ ___ αμέσως, ήμουν πολύ κουρασμένος.",
+      "luecke": "κοιμήθηκα",
+      "optionen": [
+        "κοιμήθηκα",
+        "κοιμόμουν"
+      ],
+      "de": "Gestern Abend bin ich sofort eingeschlafen, ich war sehr müde.",
+      "etikett": "einmalig in der Vergangenheit · Aorist"
+    },
+    {
+      "id": "as-0049",
+      "stufe": "A1",
+      "gruppe": "βρίσκω",
+      "el": "Μετά από μισή ώρα ___ τελικά το σπίτι.",
+      "luecke": "βρήκα",
+      "optionen": [
+        "βρήκα",
+        "έβρισκα"
+      ],
+      "de": "Nach einer halben Stunde fand ich schließlich das Haus.",
+      "etikett": "einmalig in der Vergangenheit · Aorist"
+    },
+    {
+      "id": "as-0050",
+      "stufe": "A1",
+      "gruppe": "μένω",
+      "el": "Όταν ήμουν παιδί, ___ κάθε καλοκαίρι στο χωριό.",
+      "luecke": "έμενα",
+      "optionen": [
+        "έμενα",
+        "έμεινα"
+      ],
+      "de": "Als ich ein Kind war, blieb ich jeden Sommer im Dorf.",
+      "etikett": "wiederholt (κάθε καλοκαίρι) · Paratatikos"
+    },
+    {
+      "id": "as-0051",
+      "stufe": "A1",
+      "gruppe": "φτιάχνω",
+      "el": "Κάθε Κυριακή η γιαγιά ___ πίτα για όλους.",
+      "luecke": "έφτιαχνε",
+      "optionen": [
+        "έφτιαχνε",
+        "έφτιαξε"
+      ],
+      "de": "Jeden Sonntag machte Oma einen Kuchen für alle.",
+      "etikett": "wiederholt (κάθε Κυριακή) · Paratatikos"
+    },
+    {
+      "id": "as-0052",
+      "stufe": "A1",
+      "gruppe": "μιλάω",
+      "el": "Ενώ ___ στο τηλέφωνο, χτύπησε το κουδούνι.",
+      "luecke": "μιλούσα",
+      "optionen": [
+        "μιλούσα",
+        "μίλησα"
+      ],
+      "de": "Während ich telefonierte, läutete es an der Tür.",
+      "etikett": "andauernd, Hintergrund · Paratatikos"
+    },
+    {
+      "id": "as-0053",
+      "stufe": "A1",
+      "gruppe": "βλέπω",
+      "el": "Όταν ήμουν μικρός, ___ τηλεόραση μόνο το Σάββατο.",
+      "luecke": "έβλεπα",
+      "optionen": [
+        "έβλεπα",
+        "είδα"
+      ],
+      "de": "Als ich klein war, sah ich nur samstags fern.",
+      "etikett": "wiederholt (όταν ήμουν μικρός) · Paratatikos"
+    },
+    {
+      "id": "as-0054",
+      "stufe": "A1",
+      "gruppe": "κάθομαι",
+      "el": "Στο σχολείο ___ πάντα δίπλα στον Νίκο.",
+      "luecke": "καθόμουν",
+      "optionen": [
+        "καθόμουν",
+        "κάθισα"
+      ],
+      "de": "In der Schule saß ich immer neben Nikos.",
+      "etikett": "wiederholt (πάντα) · Paratatikos"
+    },
+    {
+      "id": "as-0055",
+      "stufe": "A1",
+      "gruppe": "βοηθάω",
+      "el": "Συχνά ___ τον παππού στο χωράφι, όταν ήμουν παιδί.",
+      "luecke": "βοηθούσα",
+      "optionen": [
+        "βοηθούσα",
+        "βοήθησα"
+      ],
+      "de": "Als ich ein Kind war, half ich dem Großvater oft auf dem Feld.",
+      "etikett": "wiederholt (συχνά) · Paratatikos"
+    },
+    {
+      "id": "as-0056",
+      "stufe": "A1",
+      "gruppe": "πίνω",
+      "el": "Κάθε απόγευμα ___ καφέ με τη γιαγιά μου.",
+      "luecke": "έπινα",
+      "optionen": [
+        "έπινα",
+        "ήπια"
+      ],
+      "de": "Jeden Nachmittag trank ich Kaffee mit meiner Oma.",
+      "etikett": "wiederholt (κάθε απόγευμα) · Paratatikos"
+    },
+    {
+      "id": "as-0057",
+      "stufe": "A1",
+      "gruppe": "τρώω",
+      "el": "Την ώρα που ___, χτύπησε το τηλέφωνο.",
+      "luecke": "έτρωγα",
+      "optionen": [
+        "έτρωγα",
+        "έφαγα"
+      ],
+      "de": "Als ich gerade aß, läutete das Telefon.",
+      "etikett": "andauernd, Hintergrund · Paratatikos"
+    },
+    {
+      "id": "as-0058",
+      "stufe": "A1",
+      "gruppe": "βρέχω",
+      "el": "Όσο ήμασταν στο χωριό, ___ κάθε μέρα.",
+      "luecke": "έβρεχε",
+      "optionen": [
+        "έβρεχε",
+        "έβρεξε"
+      ],
+      "de": "Solange wir im Dorf waren, regnete es jeden Tag.",
+      "etikett": "wiederholt (κάθε μέρα) · Paratatikos"
+    },
+    {
+      "id": "as-0059",
+      "stufe": "A1",
+      "gruppe": "δίνω",
+      "el": "___ μου λίγο νερό, σε παρακαλώ.",
+      "luecke": "δώσε",
+      "optionen": [
+        "δώσε",
+        "δίνε"
+      ],
+      "de": "Gib mir bitte ein wenig Wasser.",
+      "etikett": "einmalig, abgeschlossen · Aoriststamm"
+    },
+    {
+      "id": "as-0060",
+      "stufe": "A1",
+      "gruppe": "γράφω",
+      "el": "Κάθε μέρα ___ λίγες λέξεις στο τετράδιο.",
+      "luecke": "γράφε",
+      "optionen": [
+        "γράφε",
+        "γράψε"
+      ],
+      "de": "Schreib jeden Tag ein paar Wörter ins Heft.",
+      "etikett": "wiederholt (κάθε μέρα) · Präsensstamm"
+    }
+  ]
+}

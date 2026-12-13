@@ -3,7 +3,7 @@ import { app, navigate } from '../main.js';
 import { localDate, addDays } from '../scheduler.js';
 import { pickDue, pickNew } from '../session.js';
 import { verbRoundCounts } from './verbs.js';
-import { caseRoundCounts } from '../faelle.js';
+import { EXERCISES, grammarDue } from '../grammatik.js';
 import { stat } from './roundparts.js';
 import { el, button } from './dom.js';
 
@@ -64,16 +64,14 @@ export function renderHome(container) {
 
   if (app.verbs.length > 0) {
     const { next, due, moreDue } = verbRoundCounts(today);
-    const verbLink = button(`Verben – Nächste Runde: ${next} Aufgaben`, 'verb-link', () => navigate('verbs'));
+    const verbLink = button(`Verben – Nächste Runde: ${next} ${next === 1 ? 'Aufgabe' : 'Aufgaben'}`, 'verb-link', () => navigate('verbs'));
     if (moreDue) verbLink.append(el('span', 'verb-link-sub', `${due} fällig insgesamt`));
     container.append(verbLink);
   }
 
-  if (app.faelle.length > 0) {
-    const { next, due, moreDue } = caseRoundCounts(app.faelle, state, today);
-    const caseLink = button(`Fälle – Nächste Runde: ${next} Aufgaben`, 'verb-link faelle-link', () => navigate('faelle'));
-    if (moreDue) caseLink.append(el('span', 'verb-link-sub', `${due} fällig insgesamt`));
-    container.append(caseLink);
+  if (EXERCISES.some((ex) => app.uebungen[ex.key]?.saetze.length > 0)) {
+    const grammarDueCount = grammarDue(app.uebungen, state, today);
+    container.append(button(`Grammatik – Zur Wiederholung: ${grammarDueCount}`, 'verb-link faelle-link', () => navigate('grammatik')));
   }
 
   const decksBox = el('section', 'decks');

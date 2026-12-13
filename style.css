@@ -393,6 +393,7 @@ button.switch[aria-checked="true"] .switch-track::after { transform: translateX(
 button.verb-link { display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin: -8px 0 20px; text-align: left; color: var(--accent); font-weight: 600; }
 .verb-link-sub { color: var(--muted); font-size: 14px; font-weight: 400; }
 button.verb-link.faelle-link { margin-top: -12px; }
+button.verb-link.grammar-row { margin: 0 0 10px; min-height: 56px; }
 .verb-next { margin: 0 0 10px; font-size: 19px; font-weight: 700; }
 .verb-due-total { margin: -10px 0 16px; font-size: 15px; }
 
@@ -618,6 +619,7 @@ button.big { min-height: 50px; font-size: 17px; }
 .case-label p { margin: 0; font-size: 15px; }
 .case-label p.case-label-el { font-size: 18px; }
 .case-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.case-cols.single { grid-template-columns: 1fr; }
 .case-col { display: flex; flex-direction: column; gap: 6px; }
 .case-col-title { margin: 0; color: var(--muted); font-size: 14px; }
 .case-col .choice { text-align: center; }

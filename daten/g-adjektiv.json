@@ -1,0 +1,904 @@
+{
+  "saetze": [
+    {
+      "id": "aj-0001",
+      "stufe": "A1",
+      "gruppe": "ζεστός",
+      "el": "___ καφές είναι πάνω στο τραπέζι.",
+      "luecke": "ο ζεστός",
+      "optionen": [
+        "ο ζεστός",
+        "τον ζεστό",
+        "του ζεστού",
+        "η ζεστή"
+      ],
+      "de": "Der heiße Kaffee steht auf dem Tisch.",
+      "etikett": "Nominativ · maskulin Singular"
+    },
+    {
+      "id": "aj-0002",
+      "stufe": "A1",
+      "gruppe": "μεγάλος",
+      "el": "___ αυλή του σπιτιού είναι γεμάτη λουλούδια.",
+      "luecke": "η μεγάλη",
+      "optionen": [
+        "η μεγάλη",
+        "τη μεγάλη",
+        "της μεγάλης",
+        "οι μεγάλες"
+      ],
+      "de": "Der große Hof des Hauses ist voller Blumen.",
+      "etikett": "Nominativ · feminin Singular"
+    },
+    {
+      "id": "aj-0003",
+      "stufe": "A1",
+      "gruppe": "μικρός",
+      "el": "___ παιδί παίζει στον κήπο.",
+      "luecke": "το μικρό",
+      "optionen": [
+        "το μικρό",
+        "η μικρή",
+        "ο μικρός",
+        "τα μικρά"
+      ],
+      "de": "Das kleine Kind spielt im Garten.",
+      "etikett": "Nominativ · neutrum Singular"
+    },
+    {
+      "id": "aj-0004",
+      "stufe": "A1",
+      "gruppe": "νέος",
+      "el": "___ φίλοι μου μένουν στη Βιέννη.",
+      "luecke": "οι νέοι",
+      "optionen": [
+        "οι νέοι",
+        "τους νέους",
+        "των νέων",
+        "οι νέες"
+      ],
+      "de": "Meine neuen Freunde wohnen in Wien.",
+      "etikett": "Nominativ · maskulin Plural"
+    },
+    {
+      "id": "aj-0005",
+      "stufe": "A1",
+      "gruppe": "κόκκινος",
+      "el": "___ τσάντες στη βιτρίνα είναι πολύ ακριβές.",
+      "luecke": "οι κόκκινες",
+      "optionen": [
+        "οι κόκκινες",
+        "τις κόκκινες",
+        "οι κόκκινοι",
+        "των κόκκινων"
+      ],
+      "de": "Die roten Taschen im Schaufenster sind sehr teuer.",
+      "etikett": "Nominativ · feminin Plural"
+    },
+    {
+      "id": "aj-0006",
+      "stufe": "A1",
+      "gruppe": "μαύρος",
+      "el": "___ σύννεφα έρχονται από τα βουνά.",
+      "luecke": "τα μαύρα",
+      "optionen": [
+        "τα μαύρα",
+        "το μαύρο",
+        "οι μαύρες",
+        "των μαύρων"
+      ],
+      "de": "Die schwarzen Wolken kommen von den Bergen.",
+      "etikett": "Nominativ · neutrum Plural"
+    },
+    {
+      "id": "aj-0007",
+      "stufe": "A1",
+      "gruppe": "καινούριος",
+      "el": "___ δάσκαλος μιλάει αργά.",
+      "luecke": "ο καινούριος",
+      "optionen": [
+        "ο καινούριος",
+        "τον καινούριο",
+        "του καινούριου",
+        "οι καινούριοι"
+      ],
+      "de": "Der neue Lehrer spricht langsam.",
+      "etikett": "Nominativ · maskulin Singular"
+    },
+    {
+      "id": "aj-0008",
+      "stufe": "A1",
+      "gruppe": "καθαρός",
+      "el": "Στο νησί ___ θάλασσα είναι πάντα ζεστή.",
+      "luecke": "η καθαρή",
+      "optionen": [
+        "η καθαρή",
+        "την καθαρή",
+        "της καθαρής",
+        "οι καθαρές"
+      ],
+      "de": "Auf der Insel ist das saubere Meer immer warm.",
+      "etikett": "Nominativ · feminin Singular"
+    },
+    {
+      "id": "aj-0009",
+      "stufe": "A1",
+      "gruppe": "άδειος",
+      "el": "___ ποτήρι είναι στον νεροχύτη.",
+      "luecke": "το άδειο",
+      "optionen": [
+        "το άδειο",
+        "τα άδεια",
+        "ο άδειος",
+        "η άδεια"
+      ],
+      "de": "Das leere Glas steht im Spülbecken.",
+      "etikett": "Nominativ · neutrum Singular"
+    },
+    {
+      "id": "aj-0010",
+      "stufe": "A1",
+      "gruppe": "όμορφος",
+      "el": "___ κήπος της γιαγιάς μου έχει πολλά λουλούδια.",
+      "luecke": "ο όμορφος",
+      "optionen": [
+        "ο όμορφος",
+        "τον όμορφο",
+        "του όμορφου",
+        "οι όμορφοι"
+      ],
+      "de": "Der schöne Garten meiner Großmutter hat viele Blumen.",
+      "etikett": "Nominativ · maskulin Singular"
+    },
+    {
+      "id": "aj-0011",
+      "stufe": "A1",
+      "gruppe": "γεμάτος",
+      "el": "___ καλάθια είναι πολύ βαριά.",
+      "luecke": "τα γεμάτα",
+      "optionen": [
+        "τα γεμάτα",
+        "το γεμάτο",
+        "οι γεμάτες",
+        "των γεμάτων"
+      ],
+      "de": "Die vollen Körbe sind sehr schwer.",
+      "etikett": "Nominativ · neutrum Plural"
+    },
+    {
+      "id": "aj-0012",
+      "stufe": "A1",
+      "gruppe": "ήσυχος",
+      "el": "___ δρόμοι του χωριού είναι πολύ ωραίοι.",
+      "luecke": "οι ήσυχοι",
+      "optionen": [
+        "οι ήσυχοι",
+        "τους ήσυχους",
+        "των ήσυχων",
+        "οι ήσυχες"
+      ],
+      "de": "Die ruhigen Straßen des Dorfes sind sehr schön.",
+      "etikett": "Nominativ · maskulin Plural"
+    },
+    {
+      "id": "aj-0013",
+      "stufe": "A1",
+      "gruppe": "πλούσιος",
+      "el": "___ κυρία μένει δίπλα μας.",
+      "luecke": "μια πλούσια",
+      "optionen": [
+        "μια πλούσια",
+        "ένας πλούσιος",
+        "ένα πλούσιο",
+        "μιας πλούσιας"
+      ],
+      "de": "Eine reiche Dame wohnt neben uns.",
+      "etikett": "Nominativ · feminin Singular"
+    },
+    {
+      "id": "aj-0014",
+      "stufe": "A1",
+      "gruppe": "φτηνός",
+      "el": "___ εστιατόριο άνοιξε στη γειτονιά μας.",
+      "luecke": "ένα φτηνό",
+      "optionen": [
+        "ένα φτηνό",
+        "ένας φτηνός",
+        "μια φτηνή",
+        "ενός φτηνού"
+      ],
+      "de": "Ein billiges Restaurant hat in unserer Nachbarschaft eröffnet.",
+      "etikett": "Nominativ · neutrum Singular"
+    },
+    {
+      "id": "aj-0015",
+      "stufe": "A1",
+      "gruppe": "δύσκολος",
+      "el": "___ άσκηση παίρνει πολλή ώρα.",
+      "luecke": "η δύσκολη",
+      "optionen": [
+        "η δύσκολη",
+        "τη δύσκολη",
+        "της δύσκολης",
+        "οι δύσκολες"
+      ],
+      "de": "Die schwierige Übung dauert lange.",
+      "etikett": "Nominativ · feminin Singular"
+    },
+    {
+      "id": "aj-0016",
+      "stufe": "A1",
+      "gruppe": "ακριβός",
+      "el": "___ καναπές δεν είναι άνετος.",
+      "luecke": "ο ακριβός",
+      "optionen": [
+        "ο ακριβός",
+        "τον ακριβό",
+        "του ακριβού",
+        "οι ακριβοί"
+      ],
+      "de": "Das teure Sofa ist nicht bequem.",
+      "etikett": "Nominativ · maskulin Singular"
+    },
+    {
+      "id": "aj-0017",
+      "stufe": "A1",
+      "gruppe": "ωραίος",
+      "el": "___ διακοπές τελειώνουν γρήγορα.",
+      "luecke": "οι ωραίες",
+      "optionen": [
+        "οι ωραίες",
+        "τις ωραίες",
+        "των ωραίων",
+        "τα ωραία"
+      ],
+      "de": "Die schönen Ferien gehen schnell zu Ende.",
+      "etikett": "Nominativ · feminin Plural"
+    },
+    {
+      "id": "aj-0018",
+      "stufe": "A1",
+      "gruppe": "παλιός",
+      "el": "___ παπούτσια μου είναι πολύ άνετα.",
+      "luecke": "τα παλιά",
+      "optionen": [
+        "τα παλιά",
+        "το παλιό",
+        "οι παλιές",
+        "των παλιών"
+      ],
+      "de": "Meine alten Schuhe sind sehr bequem.",
+      "etikett": "Nominativ · neutrum Plural"
+    },
+    {
+      "id": "aj-0019",
+      "stufe": "A1",
+      "gruppe": "τελευταίος",
+      "el": "___ σταθμός είναι κοντά στη θάλασσα.",
+      "luecke": "ο τελευταίος",
+      "optionen": [
+        "ο τελευταίος",
+        "τον τελευταίο",
+        "του τελευταίου",
+        "οι τελευταίοι"
+      ],
+      "de": "Die letzte Station liegt nahe am Meer.",
+      "etikett": "Nominativ · maskulin Singular"
+    },
+    {
+      "id": "aj-0020",
+      "stufe": "A1",
+      "gruppe": "καλός",
+      "el": "___ μαθήτρια απαντάει πάντα σωστά.",
+      "luecke": "η καλή",
+      "optionen": [
+        "η καλή",
+        "την καλή",
+        "της καλής",
+        "οι καλές"
+      ],
+      "de": "Die gute Schülerin antwortet immer richtig.",
+      "etikett": "Nominativ · feminin Singular"
+    },
+    {
+      "id": "aj-0021",
+      "stufe": "A1",
+      "gruppe": "κρύος",
+      "el": "Το καλοκαίρι ___ νερό είναι υπέροχο.",
+      "luecke": "το κρύο",
+      "optionen": [
+        "το κρύο",
+        "τα κρύα",
+        "ο κρύος",
+        "η κρύα"
+      ],
+      "de": "Im Sommer ist das kalte Wasser herrlich.",
+      "etikett": "Nominativ · neutrum Singular"
+    },
+    {
+      "id": "aj-0022",
+      "stufe": "A1",
+      "gruppe": "έξυπνος",
+      "el": "___ μαθητές λύνουν γρήγορα τις ασκήσεις.",
+      "luecke": "οι έξυπνοι",
+      "optionen": [
+        "οι έξυπνοι",
+        "τους έξυπνους",
+        "των έξυπνων",
+        "οι έξυπνες"
+      ],
+      "de": "Die klugen Schüler lösen die Übungen schnell.",
+      "etikett": "Nominativ · maskulin Plural"
+    },
+    {
+      "id": "aj-0023",
+      "stufe": "A1",
+      "gruppe": "παλιός",
+      "el": "Πουλάω ___ υπολογιστή στον αδελφό μου.",
+      "luecke": "τον παλιό",
+      "optionen": [
+        "τον παλιό",
+        "ο παλιός",
+        "του παλιού",
+        "την παλιά"
+      ],
+      "de": "Ich verkaufe meinem Bruder den alten Computer.",
+      "etikett": "Akkusativ · maskulin Singular"
+    },
+    {
+      "id": "aj-0024",
+      "stufe": "A1",
+      "gruppe": "μαύρος",
+      "el": "Η Ελένη φοράει ___ φούστα στη δουλειά.",
+      "luecke": "τη μαύρη",
+      "optionen": [
+        "τη μαύρη",
+        "η μαύρη",
+        "της μαύρης",
+        "τα μαύρα"
+      ],
+      "de": "Eleni trägt bei der Arbeit den schwarzen Rock.",
+      "etikett": "Akkusativ · feminin Singular"
+    },
+    {
+      "id": "aj-0025",
+      "stufe": "A1",
+      "gruppe": "άσπρος",
+      "el": "Από εδώ βλέπω ___ σπίτι στο βουνό.",
+      "luecke": "το άσπρο",
+      "optionen": [
+        "το άσπρο",
+        "η άσπρη",
+        "ο άσπρος",
+        "τα άσπρα"
+      ],
+      "de": "Von hier sehe ich das weiße Haus am Berg.",
+      "etikett": "Akkusativ · neutrum Singular"
+    },
+    {
+      "id": "aj-0026",
+      "stufe": "A1",
+      "gruppe": "ακριβός",
+      "el": "Δεν αγοράζω ποτέ ___ καφέδες στο κέντρο.",
+      "luecke": "τους ακριβούς",
+      "optionen": [
+        "τους ακριβούς",
+        "οι ακριβοί",
+        "των ακριβών",
+        "τις ακριβές"
+      ],
+      "de": "Im Zentrum kaufe ich nie die teuren Kaffees.",
+      "etikett": "Akkusativ · maskulin Plural"
+    },
+    {
+      "id": "aj-0027",
+      "stufe": "A1",
+      "gruppe": "καλός",
+      "el": "Ο παππούς διαλέγει πάντα ___ ελιές.",
+      "luecke": "τις καλές",
+      "optionen": [
+        "τις καλές",
+        "οι καλές",
+        "των καλών",
+        "τα καλά"
+      ],
+      "de": "Der Großvater sucht immer die guten Oliven aus.",
+      "etikett": "Akkusativ · feminin Plural"
+    },
+    {
+      "id": "aj-0028",
+      "stufe": "A1",
+      "gruppe": "κόκκινος",
+      "el": "Αγοράζω ___ λουλούδια για τη μητέρα μου.",
+      "luecke": "τα κόκκινα",
+      "optionen": [
+        "τα κόκκινα",
+        "το κόκκινο",
+        "οι κόκκινες",
+        "των κόκκινων"
+      ],
+      "de": "Ich kaufe die roten Blumen für meine Mutter.",
+      "etikett": "Akkusativ · neutrum Plural"
+    },
+    {
+      "id": "aj-0029",
+      "stufe": "A1",
+      "gruppe": "μεγάλος",
+      "el": "Ο Νίκος ανοίγει ___ φάκελο στο γραφείο.",
+      "luecke": "τον μεγάλο",
+      "optionen": [
+        "τον μεγάλο",
+        "ο μεγάλος",
+        "του μεγάλου",
+        "οι μεγάλοι"
+      ],
+      "de": "Nikos öffnet im Büro den großen Umschlag.",
+      "etikett": "Akkusativ · maskulin Singular"
+    },
+    {
+      "id": "aj-0030",
+      "stufe": "A1",
+      "gruppe": "γλυκός",
+      "el": "Η γιαγιά μου φτιάχνει ___ πίτα.",
+      "luecke": "μια γλυκιά",
+      "optionen": [
+        "μια γλυκιά",
+        "ένας γλυκός",
+        "ένα γλυκό",
+        "μιας γλυκιάς"
+      ],
+      "de": "Meine Großmutter macht einen süßen Kuchen.",
+      "etikett": "Akkusativ · feminin Singular"
+    },
+    {
+      "id": "aj-0031",
+      "stufe": "A1",
+      "gruppe": "καινούριος",
+      "el": "Χθες είδα ___ αυτοκίνητο του Πέτρου.",
+      "luecke": "το καινούριο",
+      "optionen": [
+        "το καινούριο",
+        "ο καινούριος",
+        "τα καινούρια",
+        "της καινούριας"
+      ],
+      "de": "Gestern habe ich Peters neues Auto gesehen.",
+      "etikett": "Akkusativ · neutrum Singular"
+    },
+    {
+      "id": "aj-0032",
+      "stufe": "A1",
+      "gruppe": "βαρύς",
+      "el": "Ο Γιώργος σηκώνει ___ σάκο μόνος του.",
+      "luecke": "τον βαρύ",
+      "optionen": [
+        "τον βαρύ",
+        "ο βαρύς",
+        "τη βαριά",
+        "το βαρύ"
+      ],
+      "de": "Giorgos hebt den schweren Sack allein hoch.",
+      "etikett": "Akkusativ · maskulin Singular"
+    },
+    {
+      "id": "aj-0033",
+      "stufe": "A1",
+      "gruppe": "μακρύς",
+      "el": "Κάθε Κυριακή περπατάμε ___ δρόμο ως τη θάλασσα.",
+      "luecke": "τον μακρύ",
+      "optionen": [
+        "τον μακρύ",
+        "ο μακρύς",
+        "τη μακριά",
+        "το μακρύ"
+      ],
+      "de": "Jeden Sonntag gehen wir den langen Weg bis zum Meer.",
+      "etikett": "Akkusativ · maskulin Singular"
+    },
+    {
+      "id": "aj-0034",
+      "stufe": "A1",
+      "gruppe": "εύκολος",
+      "el": "Ψάχνουμε ___ διαδρομή για το βουνό.",
+      "luecke": "μια εύκολη",
+      "optionen": [
+        "μια εύκολη",
+        "ένας εύκολος",
+        "ένα εύκολο",
+        "μιας εύκολης"
+      ],
+      "de": "Wir suchen eine leichte Route auf den Berg.",
+      "etikett": "Akkusativ · feminin Singular"
+    },
+    {
+      "id": "aj-0035",
+      "stufe": "A1",
+      "gruppe": "ήσυχος",
+      "el": "Προτιμάω ___ γειτονιά του χωριού.",
+      "luecke": "την ήσυχη",
+      "optionen": [
+        "την ήσυχη",
+        "η ήσυχη",
+        "της ήσυχης",
+        "τις ήσυχες"
+      ],
+      "de": "Ich bevorzuge die ruhige Gegend im Dorf.",
+      "etikett": "Akkusativ · feminin Singular"
+    },
+    {
+      "id": "aj-0036",
+      "stufe": "A1",
+      "gruppe": "κρύος",
+      "el": "Θέλω ___ μπύρα, παρακαλώ.",
+      "luecke": "μια κρύα",
+      "optionen": [
+        "μια κρύα",
+        "ένα κρύο",
+        "ένας κρύος",
+        "μιας κρύας"
+      ],
+      "de": "Ich möchte bitte ein kaltes Bier.",
+      "etikett": "Akkusativ · feminin Singular"
+    },
+    {
+      "id": "aj-0037",
+      "stufe": "A1",
+      "gruppe": "ζεστός",
+      "el": "Το βράδυ πίνω ___ γάλα με μέλι.",
+      "luecke": "ένα ζεστό",
+      "optionen": [
+        "ένα ζεστό",
+        "μια ζεστή",
+        "ένας ζεστός",
+        "ενός ζεστού"
+      ],
+      "de": "Abends trinke ich eine warme Milch mit Honig.",
+      "etikett": "Akkusativ · neutrum Singular"
+    },
+    {
+      "id": "aj-0038",
+      "stufe": "A1",
+      "gruppe": "καλός",
+      "el": "Ο Πέτρος προσκαλεί ___ φίλους του στο σπίτι.",
+      "luecke": "τους καλούς",
+      "optionen": [
+        "τους καλούς",
+        "οι καλοί",
+        "των καλών",
+        "τις καλές"
+      ],
+      "de": "Petros lädt seine guten Freunde zu sich nach Hause ein.",
+      "etikett": "Akkusativ · maskulin Plural"
+    },
+    {
+      "id": "aj-0039",
+      "stufe": "A1",
+      "gruppe": "άσπρος",
+      "el": "Η μητέρα μου πλένει ___ πετσέτες χωριστά.",
+      "luecke": "τις άσπρες",
+      "optionen": [
+        "τις άσπρες",
+        "οι άσπρες",
+        "των άσπρων",
+        "τα άσπρα"
+      ],
+      "de": "Meine Mutter wäscht die weißen Handtücher getrennt.",
+      "etikett": "Akkusativ · feminin Plural"
+    },
+    {
+      "id": "aj-0040",
+      "stufe": "A1",
+      "gruppe": "φτηνός",
+      "el": "Στην αγορά αγοράζουμε ___ φρούτα.",
+      "luecke": "τα φτηνά",
+      "optionen": [
+        "τα φτηνά",
+        "το φτηνό",
+        "οι φτηνές",
+        "των φτηνών"
+      ],
+      "de": "Auf dem Markt kaufen wir die billigen Früchte.",
+      "etikett": "Akkusativ · neutrum Plural"
+    },
+    {
+      "id": "aj-0041",
+      "stufe": "A1",
+      "gruppe": "φτωχός",
+      "el": "Η εκκλησία βοηθάει ___ ανθρώπους του χωριού.",
+      "luecke": "τους φτωχούς",
+      "optionen": [
+        "τους φτωχούς",
+        "τα φτωχά",
+        "τις φτωχές",
+        "των φτωχών"
+      ],
+      "de": "Die Kirche hilft den armen Menschen des Dorfes.",
+      "etikett": "Akkusativ · maskulin Plural"
+    },
+    {
+      "id": "aj-0042",
+      "stufe": "A1",
+      "gruppe": "όμορφος",
+      "el": "Στον κήπο ποτίζω ___ τριανταφυλλιές.",
+      "luecke": "τις όμορφες",
+      "optionen": [
+        "τις όμορφες",
+        "οι όμορφες",
+        "των όμορφων",
+        "τα όμορφα"
+      ],
+      "de": "Im Garten gieße ich die schönen Rosenstöcke.",
+      "etikett": "Akkusativ · feminin Plural"
+    },
+    {
+      "id": "aj-0043",
+      "stufe": "A1",
+      "gruppe": "τελευταίος",
+      "el": "Διαβάζω ___ κεφάλαιο του βιβλίου.",
+      "luecke": "το τελευταίο",
+      "optionen": [
+        "το τελευταίο",
+        "η τελευταία",
+        "ο τελευταίος",
+        "τα τελευταία"
+      ],
+      "de": "Ich lese das letzte Kapitel des Buches.",
+      "etikett": "Akkusativ · neutrum Singular"
+    },
+    {
+      "id": "aj-0044",
+      "stufe": "A1",
+      "gruppe": "άδειος",
+      "el": "Στο λεωφορείο παίρνω ___ θέση δίπλα στο παράθυρο.",
+      "luecke": "την άδεια",
+      "optionen": [
+        "την άδεια",
+        "η άδεια",
+        "της άδειας",
+        "τα άδεια"
+      ],
+      "de": "Im Bus nehme ich den leeren Platz neben dem Fenster.",
+      "etikett": "Akkusativ · feminin Singular"
+    },
+    {
+      "id": "aj-0045",
+      "stufe": "A1",
+      "gruppe": "πλούσιος",
+      "el": "Το σπίτι ___ γείτονα είναι πολύ μεγάλο.",
+      "luecke": "του πλούσιου",
+      "optionen": [
+        "του πλούσιου",
+        "τον πλούσιο",
+        "ο πλούσιος",
+        "της πλούσιας"
+      ],
+      "de": "Das Haus des reichen Nachbarn ist sehr groß.",
+      "etikett": "Genitiv · maskulin Singular"
+    },
+    {
+      "id": "aj-0046",
+      "stufe": "A1",
+      "gruppe": "μικρός",
+      "el": "Η μυρωδιά ___ κουζίνας μού αρέσει πολύ.",
+      "luecke": "της μικρής",
+      "optionen": [
+        "της μικρής",
+        "τη μικρή",
+        "η μικρή",
+        "των μικρών"
+      ],
+      "de": "Der Geruch der kleinen Küche gefällt mir sehr.",
+      "etikett": "Genitiv · feminin Singular"
+    },
+    {
+      "id": "aj-0047",
+      "stufe": "A1",
+      "gruppe": "εύκολος",
+      "el": "Η λύση ___ προβλήματος είναι στη σελίδα δέκα.",
+      "luecke": "του εύκολου",
+      "optionen": [
+        "του εύκολου",
+        "το εύκολο",
+        "ο εύκολος",
+        "της εύκολης"
+      ],
+      "de": "Die Lösung des leichten Problems steht auf Seite zehn.",
+      "etikett": "Genitiv · neutrum Singular"
+    },
+    {
+      "id": "aj-0048",
+      "stufe": "A1",
+      "gruppe": "φτωχός",
+      "el": "Ο μισθός ___ εργάτη είναι πολύ χαμηλός.",
+      "luecke": "του φτωχού",
+      "optionen": [
+        "του φτωχού",
+        "τον φτωχό",
+        "ο φτωχός",
+        "της φτωχής"
+      ],
+      "de": "Der Lohn des armen Arbeiters ist sehr niedrig.",
+      "etikett": "Genitiv · maskulin Singular"
+    },
+    {
+      "id": "aj-0049",
+      "stufe": "A1",
+      "gruppe": "γεμάτος",
+      "el": "Η πόρτα ___ λεωφορείου δεν κλείνει.",
+      "luecke": "του γεμάτου",
+      "optionen": [
+        "του γεμάτου",
+        "το γεμάτο",
+        "ο γεμάτος",
+        "της γεμάτης"
+      ],
+      "de": "Die Tür des vollen Busses schließt nicht.",
+      "etikett": "Genitiv · neutrum Singular"
+    },
+    {
+      "id": "aj-0050",
+      "stufe": "A1",
+      "gruppe": "ωραίος",
+      "el": "Το όνομα ___ γειτόνισσας είναι Ελένη.",
+      "luecke": "της ωραίας",
+      "optionen": [
+        "της ωραίας",
+        "την ωραία",
+        "η ωραία",
+        "των ωραίων"
+      ],
+      "de": "Der Name der hübschen Nachbarin ist Eleni.",
+      "etikett": "Genitiv · feminin Singular"
+    },
+    {
+      "id": "aj-0051",
+      "stufe": "A1",
+      "gruppe": "έξυπνος",
+      "el": "Η γνώμη ___ δασκάλας μετράει πολύ.",
+      "luecke": "της έξυπνης",
+      "optionen": [
+        "της έξυπνης",
+        "την έξυπνη",
+        "η έξυπνη",
+        "των έξυπνων"
+      ],
+      "de": "Die Meinung der klugen Lehrerin zählt viel.",
+      "etikett": "Genitiv · feminin Singular"
+    },
+    {
+      "id": "aj-0052",
+      "stufe": "A1",
+      "gruppe": "φτηνός",
+      "el": "Η ποιότητα ___ μπλούζας δεν είναι καλή.",
+      "luecke": "της φτηνής",
+      "optionen": [
+        "της φτηνής",
+        "τη φτηνή",
+        "η φτηνή",
+        "των φτηνών"
+      ],
+      "de": "Die Qualität der billigen Bluse ist nicht gut.",
+      "etikett": "Genitiv · feminin Singular"
+    },
+    {
+      "id": "aj-0053",
+      "stufe": "A1",
+      "gruppe": "μικρός",
+      "el": "Οι φωνές ___ παιδιών ακούγονται στην αυλή.",
+      "luecke": "των μικρών",
+      "optionen": [
+        "των μικρών",
+        "τους μικρούς",
+        "οι μικροί",
+        "τα μικρά"
+      ],
+      "de": "Die Stimmen der kleinen Kinder sind im Hof zu hören.",
+      "etikett": "Genitiv · neutrum Plural"
+    },
+    {
+      "id": "aj-0054",
+      "stufe": "A1",
+      "gruppe": "νέος",
+      "el": "Η φωτογραφία ___ φίλων μας είναι στο τραπέζι.",
+      "luecke": "των νέων",
+      "optionen": [
+        "των νέων",
+        "τους νέους",
+        "οι νέοι",
+        "τις νέες"
+      ],
+      "de": "Das Foto unserer neuen Freunde liegt auf dem Tisch.",
+      "etikett": "Genitiv · maskulin Plural"
+    },
+    {
+      "id": "aj-0055",
+      "stufe": "A1",
+      "gruppe": "μαύρος",
+      "el": "Η τιμή ___ ελιών ανεβαίνει κάθε χρόνο.",
+      "luecke": "των μαύρων",
+      "optionen": [
+        "των μαύρων",
+        "τις μαύρες",
+        "οι μαύρες",
+        "τα μαύρα"
+      ],
+      "de": "Der Preis der schwarzen Oliven steigt jedes Jahr.",
+      "etikett": "Genitiv · feminin Plural"
+    },
+    {
+      "id": "aj-0056",
+      "stufe": "A1",
+      "gruppe": "ακριβός",
+      "el": "Οι τιμές ___ ξενοδοχείων είναι υψηλές.",
+      "luecke": "των ακριβών",
+      "optionen": [
+        "των ακριβών",
+        "τα ακριβά",
+        "οι ακριβοί",
+        "τους ακριβούς"
+      ],
+      "de": "Die Preise der teuren Hotels sind hoch.",
+      "etikett": "Genitiv · neutrum Plural"
+    },
+    {
+      "id": "aj-0057",
+      "stufe": "A1",
+      "gruppe": "καθαρός",
+      "el": "Η μυρωδιά ___ αέρα με ξυπνάει.",
+      "luecke": "του καθαρού",
+      "optionen": [
+        "του καθαρού",
+        "τον καθαρό",
+        "ο καθαρός",
+        "της καθαρής"
+      ],
+      "de": "Der Geruch der sauberen Luft weckt mich.",
+      "etikett": "Genitiv · maskulin Singular"
+    },
+    {
+      "id": "aj-0058",
+      "stufe": "A1",
+      "gruppe": "δύσκολος",
+      "el": "Ο καθηγητής ___ μαθήματος είναι πολύ καλός.",
+      "luecke": "του δύσκολου",
+      "optionen": [
+        "του δύσκολου",
+        "το δύσκολο",
+        "ο δύσκολος",
+        "της δύσκολης"
+      ],
+      "de": "Der Lehrer des schwierigen Kurses ist sehr gut.",
+      "etikett": "Genitiv · neutrum Singular"
+    },
+    {
+      "id": "aj-0059",
+      "stufe": "A1",
+      "gruppe": "παλιός",
+      "el": "Το κλειδί ___ πόρτας είναι στο συρτάρι.",
+      "luecke": "της παλιάς",
+      "optionen": [
+        "της παλιάς",
+        "την παλιά",
+        "η παλιά",
+        "των παλιών"
+      ],
+      "de": "Der Schlüssel der alten Tür liegt in der Schublade.",
+      "etikett": "Genitiv · feminin Singular"
+    },
+    {
+      "id": "aj-0060",
+      "stufe": "A1",
+      "gruppe": "φτωχός",
+      "el": "Η ζωή ___ ανθρώπων είναι δύσκολη.",
+      "luecke": "των φτωχών",
+      "optionen": [
+        "των φτωχών",
+        "τους φτωχούς",
+        "οι φτωχοί",
+        "τα φτωχά"
+      ],
+      "de": "Das Leben der armen Menschen ist schwer.",
+      "etikett": "Genitiv · maskulin Plural"
+    }
+  ]
+}
