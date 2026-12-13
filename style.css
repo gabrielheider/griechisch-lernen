@@ -395,6 +395,7 @@ button.verb-link { display: flex; flex-direction: column; align-items: flex-star
 .verb-link-sub { color: var(--muted); font-size: 14px; font-weight: 400; }
 button.verb-link.faelle-link { margin-top: -12px; }
 button.verb-link.grammar-row { margin: 0 0 10px; min-height: 56px; }
+.grammar-row .bar { align-self: stretch; margin-top: 6px; }
 .verb-next { margin: 0 0 10px; font-size: 19px; font-weight: 700; }
 .verb-due-total { margin: -10px 0 16px; font-size: 15px; }
 

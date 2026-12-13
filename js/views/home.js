@@ -23,15 +23,16 @@ export function deckProgress(deck, state) {
   return { known, seen, total, share: total === 0 ? 0 : known / total, seenShare: total === 0 ? 0 : seen / total };
 }
 
-/** Deck name, known and seen counts, and a progress bar (light: seen, full colour: known). */
-export function deckBar(deck, state) {
-  const { known, seen, total, share, seenShare } = deckProgress(deck, state);
-  const row = el('div', 'deck');
-  const head = el('div', 'deck-head');
-  head.append(el('span', 'deck-name', deck.name), el('span', 'deck-count', `${known} sicher · ${seen} geübt von ${total}`));
+/** "known · seen of total" for a deck or a grammar exercise. */
+export function progressText({ known, seen, total }) {
+  return `${known} sicher · ${seen} geübt von ${total}`;
+}
+
+/** The progress bar alone (light: seen, full colour: known). */
+export function progressBar(label, { known, total, share, seenShare }) {
   const bar = el('div', 'bar');
   bar.setAttribute('role', 'progressbar');
-  bar.setAttribute('aria-label', deck.name);
+  bar.setAttribute('aria-label', label);
   bar.setAttribute('aria-valuemin', '0');
   bar.setAttribute('aria-valuemax', String(total));
   bar.setAttribute('aria-valuenow', String(known));
@@ -40,7 +41,16 @@ export function deckBar(deck, state) {
   const seenFill = el('div', 'bar-seen');
   seenFill.style.width = `${Math.round(seenShare * 100)}%`;
   bar.append(seenFill, fill);
-  row.append(head, bar);
+  return bar;
+}
+
+/** Deck name, known and seen counts, and a progress bar. */
+export function deckBar(deck, state) {
+  const progress = deckProgress(deck, state);
+  const row = el('div', 'deck');
+  const head = el('div', 'deck-head');
+  head.append(el('span', 'deck-name', deck.name), el('span', 'deck-count', progressText(progress)));
+  row.append(head, progressBar(deck.name, progress));
   return row;
 }
 

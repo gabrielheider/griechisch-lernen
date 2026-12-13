@@ -3,6 +3,7 @@ import { app, navigate } from '../main.js';
 import { localDate } from '../scheduler.js';
 import { caseItems, caseRoundCounts } from '../faelle.js';
 import { EXERCISES, NIVEAU } from '../grammatik.js';
+import { deckProgress, progressText, progressBar } from './home.js';
 import { el, button } from './dom.js';
 
 export function renderGrammar(container) {
@@ -22,6 +23,12 @@ export function renderGrammar(container) {
     }
     const row = button(ex.title, 'verb-link grammar-row', () => navigate(ex.view));
     row.append(el('span', 'verb-link-sub', `${NIVEAU[ex.key]} · ${note}`));
+    // Fortschritt wie bei den Stapeln: jeder Satz der eingestellten Stufe zählt als eine Karte.
+    const items = caseItems(data.saetze, app.state);
+    if (data.fehler.length === 0 && items.length > 0) {
+      const progress = deckProgress({ karten: items.map((it) => ({ id: it.key })) }, app.state);
+      row.append(el('span', 'verb-link-sub', progressText(progress)), progressBar(ex.title, progress));
+    }
     list.append(row);
   }
   const actions = el('div', 'actions');
